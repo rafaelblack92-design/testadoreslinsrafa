@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0D2042" id="metaThemeColor" />
+  <title>Programa de Testes — Apps linsrafa</title>
+  <meta name="description" content="Central oficial do Programa de Testes Fechados dos aplicativos Android da Apps linsrafa. Entre no Google Group e participe dos testes na Google Play." />
+  <meta property="og:title" content="Programa de Testes — Apps linsrafa" />
+  <meta property="og:description" content="Participe dos testes fechados dos novos aplicativos Android da Apps linsrafa em 2 passos simples." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/capa-linsrafa.jpg" />
+  <link rel="icon" type="image/jpeg" href="./assets/logo-linsrafa.jpg" />
+  <link rel="apple-touch-icon" href="./assets/logo-linsrafa.jpg" />
+  <style>
+    /* =========================================================================
+       PALETA OFICIAL APPS LINSRAFA (Material Design 3)
+       Layout em 2 Colunas (Menus Expansíveis à Esquerda + Foco nos Apps à Direita)
+       ========================================================================= */
+    :root {
+      --primary: #0082A3;
+      --primary-text: #006682;
+      --on-primary: #FFFFFF;
+      --primary-container: #D3F4FC;
+      --on-primary-container: #042834;
+
+      --secondary: #173566;
+      --on-secondary: #FFFFFF;
+      --secondary-container: #DCE7FA;
+      --on-secondary-container: #0A1D3D;
+
+      --tertiary: #00796B;
+      --on-tertiary: #FFFFFF;
+      --tertiary-container: #CCF2F4;
+      --on-tertiary-container: #002D31;
+
+      --accent-glow: #00E5FF;
+      --success: #1B874B;
+      --on-success: #FFFFFF;
+      --success-container: #D7F5E4;
+      --on-success-container: #08331B;
+      --warning-container: #FFF0D4;
+      --on-warning-container: #4F3100;
+
+      --bg: #F1F6FA;
+      --on-bg: #101A2B;
+      --surface: #FFFFFF;
+      --on-surface: #101A2B;
+      --surface-variant: #E6EFF7;
+      --on-surface-variant: #465870;
+      --outline: #C1D0E0;
+
+      --hero-start: #071022;
+      --hero-mid: #102447;
+      --hero-end: #09455E;
+      --shadow-card: 0 2px 10px rgba(10, 35, 70, 0.06), 0 8px 24px rgba(16, 26, 43, 0.05);
+      --radius-card: 18px;
+      --radius-pill: 999px;
+      --topbar-h: 58px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --primary: #2CE6FF;
+        --primary-text: #59ECFF;
+        --on-primary: #03222C;
+        --primary-container: #0B3A4D;
+        --on-primary-container: #C2F6FF;
+
+        --secondary: #7DAEFF;
+        --on-secondary: #071E45;
+        --secondary-container: #152B52;
+        --on-secondary-container: #D7E5FF;
+
+        --tertiary: #5CE1E6;
+        --on-tertiary: #002F33;
+        --tertiary-container: #0A4046;
+        --on-tertiary-container: #B9F3F5;
+
+        --accent-glow: #2CE6FF;
+        --success: #5AD18B;
+        --on-success: #042914;
+        --success-container: #113823;
+        --on-success-container: #C5F5D8;
+        --warning-container: #3E2D0F;
+        --on-warning-container: #FFE0A6;
+
+        --bg: #08101E;
+        --on-bg: #E6EFF8;
+        --surface: #101B2E;
+        --on-surface: #F0F6FC;
+        --surface-variant: #182640;
+        --on-surface-variant: #A6B8D0;
+        --outline: #283C60;
+
+        --hero-start: #050B16;
+        --hero-mid: #0D1F40;
+        --hero-end: #07384D;
+        --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --primary: #2CE6FF;
+      --primary-text: #59ECFF;
+      --on-primary: #03222C;
+      --primary-container: #0B3A4D;
+      --on-primary-container: #C2F6FF;
+
+      --secondary: #7DAEFF;
+      --on-secondary: #071E45;
+      --secondary-container: #152B52;
+      --on-secondary-container: #D7E5FF;
+
+      --tertiary: #5CE1E6;
+      --on-tertiary: #002F33;
+      --tertiary-container: #0A4046;
+      --on-tertiary-container: #B9F3F5;
+
+      --accent-glow: #2CE6FF;
+      --success: #5AD18B;
+      --on-success: #042914;
+      --success-container: #113823;
+      --on-success-container: #C5F5D8;
+      --warning-container: #3E2D0F;
+      --on-warning-container: #FFE0A6;
+
+      --bg: #08101E;
+      --on-bg: #E6EFF8;
+      --surface: #101B2E;
+      --on-surface: #F0F6FC;
+      --surface-variant: #182640;
+      --on-surface-variant: #A6B8D0;
+      --outline: #283C60;
+
+      --hero-start: #050B16;
+      --hero-mid: #0D1F40;
+      --hero-end: #07384D;
+      --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--on-bg);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    svg.icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       BARRA SUPERIOR FIXA + PROGRESSO DE LEITURA (TopAppBar Material 3)
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      min-height: var(--topbar-h);
+      padding: 8px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: -0.015em;
+      min-width: 0;
+    }
+
+    .brand-logo-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #0F2142;
+      border: 1px solid color-mix(in srgb, var(--accent-glow) 45%, transparent);
+      box-shadow: 0 2px 10px rgba(0, 180, 216, 0.26);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-sm.img-failed img,
+    .app-icon-wrap.img-failed img {
+      display: none;
+    }
+
+    .brand-logo-sm.img-failed .brand-logo-fallback,
+    .app-icon-wrap.img-failed .brand-logo-fallback {
+      display: flex;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      line-height: 1.15;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 62%, transparent);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn.primary-tint {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .reading-track {
+      height: 3px;
+      width: 100%;
+      background: color-mix(in srgb, var(--outline) 28%, transparent);
+    }
+
+    .reading-progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent-glow));
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       HERO HORIZONTAL COMPACTO (Inspirado no Recibo MEU + Identidade linsrafa)
+       Aproveita melhor a altura da janela para focar logo nos aplicativos
+       ========================================================================= */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-mid) 58%, var(--hero-end) 100%);
+      color: #FFFFFF;
+      padding: 30px 22px 46px;
+      overflow: hidden;
+    }
+
+    .hero-bg-cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .hero-bg-cover.img-failed {
+      display: none;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 24%, rgba(44, 230, 255, 0.22), transparent 46%),
+        radial-gradient(circle at 88% 76%, rgba(92, 160, 255, 0.2), transparent 46%);
+      pointer-events: none;
+    }
+
+    .hero-curve-edge {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 22px;
+      pointer-events: none;
+    }
+
+    .hero-curve-edge svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1 1 560px;
+    }
+
+    .app-icon-wrap {
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      background: #0F2142;
+      box-shadow:
+        0 10px 26px rgba(3, 10, 24, 0.55),
+        0 0 0 3px rgba(44, 230, 255, 0.35);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-icon-wrap img,
+    .app-icon-wrap > svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(44, 230, 255, 0.14);
+      border: 1px solid rgba(44, 230, 255, 0.34);
+      color: #9FF7FF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.6rem, 3.3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .hero h1 .accent-word {
+      background: linear-gradient(90deg, #FFFFFF 0%, #8CF4FF 60%, #2CE6FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 660px;
+      font-size: 0.95rem;
+      color: rgba(235, 246, 255, 0.92);
+    }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(44, 230, 255, 0.32);
+      color: #FFFFFF;
+    }
+
+    .hero-meta-box {
+      background: rgba(6, 20, 48, 0.42);
+      border: 1px solid rgba(44, 230, 255, 0.25);
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 0.84rem;
+      color: rgba(235, 246, 255, 0.92);
+      line-height: 1.65;
+      flex-shrink: 0;
+    }
+
+    .hero-meta-box strong {
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       NAVEGAÇÃO HORIZONTAL FIXA NO MOBILE (<= 960px)
+       ========================================================================= */
+    .mobile-toc {
+      display: none;
+      position: sticky;
+      top: calc(var(--topbar-h) + 3px);
+      z-index: 25;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+    }
+
+    .mobile-toc-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      scrollbar-width: none;
+    }
+
+    .mobile-toc-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-toc a {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .mobile-toc a.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+
+    /* =========================================================================
+       LAYOUT PRINCIPAL EM 2 COLUNAS (Menus Expansíveis à Esquerda + Apps à Direita)
+       ========================================================================= */
+    .page-layout {
+      max-width: 1320px;
+      margin: 24px auto 56px;
+      padding: 0 22px;
+      display: grid;
+      grid-template-columns: 315px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Coluna Esquerda: Sidebar Sticky com Menus Expansíveis */
+    .sidebar {
+      position: sticky;
+      top: calc(var(--topbar-h) + 20px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: calc(100vh - var(--topbar-h) - 34px);
+      overflow-y: auto;
+      padding-right: 2px;
+      scrollbar-width: thin;
+    }
+
+    .side-accordion {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      scroll-margin-top: calc(var(--topbar-h) + 62px);
+    }
+
+    .side-accordion > summary {
+      list-style: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      transition: background-color 0.15s ease;
+    }
+
+    .side-accordion > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .side-accordion > summary:hover {
+      background: color-mix(in srgb, var(--primary-container) 32%, transparent);
+    }
+
+    .side-sum-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .side-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .side-icon.navy {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .side-icon.teal {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .side-icon.green {
+      background: var(--success-container);
+      color: var(--on-success-container);
+    }
+
+    .side-accordion .chevron {
+      color: var(--primary-text);
+      transition: transform 0.2s ease;
+    }
+
+    .side-accordion[open] > summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .side-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 42%, transparent);
+    }
+
+    /* Menu de navegação rápida dentro da sidebar */
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 10px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border-left: 3px solid transparent;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--surface-variant);
+      color: var(--on-surface);
+    }
+
+    .sidebar-nav a.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--primary);
+    }
+
+    .nav-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-item-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-mini-state {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .nav-mini-state.done {
+      background: var(--success-container);
+      color: var(--on-success-container);
+    }
+
+    /* Passo a passo dentro do menu expansível lateral */
+    .side-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    .side-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: var(--surface-variant);
+      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .side-step-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      margin-bottom: 2px;
+    }
+
+    .side-step-item p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .side-tip {
+      margin: 10px 0 0;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-size: 0.79rem;
+      line-height: 1.45;
+    }
+
+    /* Sub-acordeões de FAQ dentro do menu lateral */
+    .side-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 11px;
+    }
+
+    .faq-sub {
+      background: var(--surface-variant);
+      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .faq-sub summary {
+      list-style: none;
+      padding: 10px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      line-height: 1.35;
+    }
+
+    .faq-sub summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-sub .sub-chev {
+      color: var(--primary-text);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-sub[open] .sub-chev {
+      transform: rotate(180deg);
+    }
+
+    .faq-sub-body {
+      padding: 0 11px 10px;
+      font-size: 0.79rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Suporte compacto dentro do menu lateral */
+    .side-support {
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .side-support p {
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    .side-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
+    }
+
+    .side-btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .side-btn.primary:hover {
+      filter: brightness(0.94);
+      transform: translateY(-1px);
+    }
+
+    .side-btn.outline {
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      border-color: color-mix(in srgb, var(--outline) 70%, transparent);
+    }
+
+    .side-btn.outline:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* =========================================================================
+       COLUNA PRINCIPAL (CENTRO PARA A DIREITA — FOCO NOS APLICATIVOS)
+       ========================================================================= */
+    .apps-stage {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stage-panel {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: clamp(20px, 2.8vw, 28px);
+      scroll-margin-top: calc(var(--topbar-h) + 20px);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sec-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .sec-badge svg.icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .sec-counter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      color: var(--on-surface-variant);
+      border: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
+    }
+
+    .stage-intro {
+      margin: 0 0 18px;
+      font-size: 0.93rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Faixa rápida de orientação acima dos apps (compacta, sem ocupar espaço) */
+    .quick-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+      font-size: 0.87rem;
+      line-height: 1.48;
+      margin-bottom: 20px;
+    }
+
+    .quick-banner-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Grade de aplicativos aproveitando toda a largura da área principal */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    /* Modo Destaque Único (quando apenas 1 projeto está ativo ou filtrado via ?app=) */
+    .apps-grid.single-focus {
+      grid-template-columns: minmax(0, 680px);
+      justify-content: center;
+    }
+
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-variant);
+      border: 1px solid color-mix(in srgb, var(--outline) 62%, transparent);
+      border-radius: 16px;
+      padding: 20px;
+      overflow: hidden;
+      scroll-margin-top: calc(var(--topbar-h) + 24px);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .apps-grid.single-focus .app-card {
+      padding: clamp(24px, 3.2vw, 32px);
+      border-color: color-mix(in srgb, var(--app-accent, var(--primary)) 52%, var(--outline));
+      box-shadow: 0 12px 30px rgba(8, 22, 46, 0.12);
+    }
+
+    .app-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--app-accent, var(--primary));
+    }
+
+    .app-card.is-paused {
+      opacity: 0.78;
+    }
+
+    .app-card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--app-accent, var(--primary)) 55%, var(--outline));
+      box-shadow: 0 8px 22px rgba(8, 22, 46, 0.12);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .app-card-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0F1A2B;
+    }
+
+    .apps-grid.single-focus .app-card-icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+    }
+
+    .app-card-icon svg,
+    .app-card-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-card-head {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-card-title {
+      margin: 0 0 3px;
+      font-size: 1.13rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    .apps-grid.single-focus .app-card-title {
+      font-size: 1.36rem;
+    }
+
+    .app-category {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .status-badge.open {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-badge.step2 {
+      background: var(--success-container);
+      color: var(--on-success-container);
+    }
+
+    .status-badge.paused {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .app-desc {
+      font-size: 0.91rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 12px;
+      line-height: 1.56;
+      flex: 1;
+    }
+
+    .app-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .app-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      color: var(--on-surface-variant);
+      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+
+    /* =========================================================================
+       FLUXO EM 2 ETAPAS DENTRO DO CARD (Google Group -> Programa de Testes)
+       ========================================================================= */
+    .test-flow {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 52%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .step-indicator.ready {
+      color: var(--success);
+    }
+
+    .step-bar {
+      display: flex;
+      gap: 4px;
+    }
+
+    .step-seg {
+      width: 24px;
+      height: 5px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--outline) 75%, transparent);
+      transition: background-color 0.25s ease;
+    }
+
+    .step-seg.active {
+      background: var(--primary);
+    }
+
+    .step-seg.done {
+      background: var(--success);
+    }
+
+    /* Botão Principal (Destaque Máximo) */
+    .btn-primary-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      text-align: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 34%, transparent);
+      transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary-action:hover {
+      filter: brightness(0.94);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-action:active {
+      transform: scale(0.98);
+    }
+
+    /* Destaque verde para o Passo 2 (Participar do Programa de Testes) */
+    .btn-primary-action.btn-tester-unlocked {
+      background: var(--success);
+      color: var(--on-success);
+      box-shadow: 0 5px 16px color-mix(in srgb, var(--success) 38%, transparent);
+      animation: unlockPop 0.32s ease;
+    }
+
+    @keyframes unlockPop {
+      0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Botão Secundário Compacto (Google Group após clique: menor, mas ativo) */
+    .btn-group-compact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      color: var(--on-surface-variant);
+      border: 1px solid color-mix(in srgb, var(--outline) 80%, transparent);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-group-compact:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+
+    .btn-group-compact:active {
+      transform: scale(0.98);
+    }
+
+    .btn-disabled-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      background: color-mix(in srgb, var(--surface) 60%, var(--surface-variant));
+      color: var(--on-surface-variant);
+      border: 1px dashed color-mix(in srgb, var(--outline) 90%, transparent);
+    }
+
+    .btn-disabled-soft:hover {
+      background: var(--surface);
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .flow-hint {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .filter-back-bar {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .btn-show-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      color: var(--primary-text);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-show-all:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: 16px;
+      background: var(--surface-variant);
+      border: 1px dashed color-mix(in srgb, var(--outline) 85%, transparent);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: var(--on-surface);
+    }
+
+    .empty-state p {
+      margin: 0 auto;
+      max-width: 480px;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* =========================================================================
+       RODAPÉ, VOLTAR AO TOPO, MODAL E TOAST
+       ========================================================================= */
+    footer {
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      padding: 22px 16px 46px;
+    }
+
+    footer p {
+      margin: 0 0 6px;
+    }
+
+    footer a {
+      color: var(--primary-text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 35;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 38%, rgba(0, 0, 0, 0.25));
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.95);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, filter 0.15s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 11, 24, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      color: var(--on-surface);
+      border-radius: 22px;
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--outline));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 26px 24px 22px;
+      text-align: center;
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-icon svg.icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 1.16rem;
+      font-weight: 800;
+    }
+
+    .modal-message {
+      margin: 0 0 20px;
+      font-size: 0.93rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .modal-btn-secondary {
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 70;
+      background: #0F2142;
+      color: #FFFFFF;
+      border: 1px solid rgba(44, 230, 255, 0.45);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.87rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =========================================================================
+       RESPONSIVIDADE: No mobile, aplicativos ficam em 1º lugar e menus abaixo
+       ========================================================================= */
+    @media (max-width: 960px) {
+      .mobile-toc {
+        display: block;
+      }
+      .page-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 18px;
+        padding: 0 16px;
+      }
+      .apps-stage {
+        order: 1;
+      }
+      .sidebar {
+        order: 2;
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 8px 14px;
+      }
+      .action-label-desktop {
+        display: none;
+      }
+      .hero {
+        padding: 24px 16px 38px;
+      }
+      .hero-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .hero-meta-box {
+        width: 100%;
+      }
+      .quick-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .back-to-top {
+        right: 14px;
+        bottom: 18px;
+        padding: 12px;
+      }
+      .back-to-top .btt-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra superior fixa -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-logo-sm" aria-hidden="true">
+          <img src="./assets/logo-linsrafa.jpg" alt="" onerror="this.parentElement.classList.add('img-failed')" />
+          <span class="brand-logo-fallback">
+            <svg viewBox="0 0 64 64" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="fbTopGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0B1F42"/>
+                  <stop offset="100%" stop-color="#09455E"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" fill="url(#fbTopGrad)"/>
+              <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#2CE6FF" font-family="sans-serif" font-weight="900" font-size="34">R</text>
+            </svg>
+          </span>
+        </span>
+        <span>
+          Apps linsrafa
+          <span class="brand-sub">Programa de Testes &bull; Android</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="action-btn" id="copyEmailTop" aria-label="Copiar e-mail de suporte" title="Copiar e-mail de suporte">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span class="action-label-desktop">Copiar e-mail</span>
+        </button>
+
+        <a class="action-btn primary-tint" href="#menu-suporte" id="topSupportLink" title="Abrir suporte e feedback">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span class="action-label-desktop">Feedback</span>
+        </a>
+
+        <button type="button" class="action-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Tema</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-track" aria-hidden="true">
+      <div class="reading-progress" id="readingProgress"></div>
+    </div>
+  </header>
+
+  <!-- Cabeçalho Hero compacto (libera mais área da tela para os aplicativos) -->
+  <section class="hero" id="topo">
+    <img class="hero-bg-cover" src="./assets/capa-linsrafa.jpg" alt="" onerror="this.classList.add('img-failed')" />
+
+    <div class="hero-inner">
+      <div class="hero-main">
+        <div class="app-icon-wrap" id="heroIconWrap">
+          <img src="./assets/logo-linsrafa.jpg" alt="Logo oficial Apps linsrafa" onerror="this.parentElement.classList.add('img-failed')" />
+          <span class="brand-logo-fallback" aria-hidden="true">
+            <svg viewBox="0 0 96 96" width="74" height="74" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="fbHeroGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#07152E"/>
+                  <stop offset="55%" stop-color="#102C5C"/>
+                  <stop offset="100%" stop-color="#007A96"/>
+                </linearGradient>
+              </defs>
+              <rect width="96" height="96" fill="url(#fbHeroGrad)"/>
+              <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#2CE6FF" font-family="sans-serif" font-weight="900" font-size="48">R</text>
+            </svg>
+          </span>
+        </div>
+
+        <div>
+          <div class="hero-eyebrow" id="heroEyebrow">Testes Fechados &bull; Google Play</div>
+          <h1 id="heroTitle">Programa de <span class="accent-word">Testes</span></h1>
+          <p id="heroSubtitle">
+            Ajude a testar os novos aplicativos Android da <strong>Apps linsrafa</strong> antes do lançamento oficial.
+            Entre no Google Group e volte aqui para liberar o acesso na Google Play.
+          </p>
+          <div class="trust-pills">
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              1º Google Groups
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              2º Google Play Testes
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              100% Oficial e Gratuito
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-meta-box">
+        <div><strong>Desenvolvedor:</strong> Rafael Sales Lins</div>
+        <div><strong>Selo:</strong> Apps linsrafa</div>
+        <div><strong>Suporte:</strong> suportelinsrafa@gmail.com</div>
+      </div>
+    </div>
+
+    <div class="hero-curve-edge" aria-hidden="true">
+      <svg viewBox="0 0 1440 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,12 C360,32 1080,32 1440,12 L1440,30 L0,30 Z" fill="var(--bg)" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Navegação horizontal rápida para telas menores (<= 960px) -->
+  <nav class="mobile-toc" aria-label="Atalhos rápidos">
+    <div class="mobile-toc-scroll">
+      <a href="#projetos" class="active">Aplicativos</a>
+      <a href="#menu-como-participar" data-open-menu="menu-como-participar">Como participar</a>
+      <a href="#menu-duvidas" data-open-menu="menu-duvidas">Dúvidas</a>
+      <a href="#menu-suporte" data-open-menu="menu-suporte">Feedback e Suporte</a>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       LAYOUT EM 2 COLUNAS:
+       - ESQUERDA: Menus expansíveis (Navegação, Como Participar, Dúvidas, Suporte)
+       - CENTRO/DIREITA: Palco principal com foco total nos aplicativos de teste
+       ========================================================================= -->
+  <main class="page-layout">
+
+    <!-- COLUNA ESQUERDA: MENUS EXPANSÍVEIS (EDITE OS TEXTOS DE AJUDA AQUI SE PRECISAR) -->
+    <aside class="sidebar" aria-label="Menus de navegação e ajuda">
+
+      <!-- Menu Expansível 1: Atalho dos Aplicativos -->
+      <details class="side-accordion" id="menu-apps" open>
+        <summary>
+          <span class="side-sum-left">
+            <span class="side-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </span>
+            <span>Projetos em Teste</span>
+          </span>
+          <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="side-body">
+          <!-- Lista sincronizada automaticamente com PROJETOS_TESTE -->
+          <nav class="sidebar-nav" id="sidebarAppsNav" aria-label="Lista de aplicativos em teste"></nav>
+        </div>
+      </details>
+
+      <!-- Menu Expansível 2: Como Participar (2 Passos) -->
+      <details class="side-accordion" id="menu-como-participar" open>
+        <summary>
+          <span class="side-sum-left">
+            <span class="side-icon navy" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <span>Como Participar</span>
+          </span>
+          <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="side-body">
+          <div class="side-steps">
+            <div class="side-step-item">
+              <div class="step-num" aria-hidden="true">1</div>
+              <div>
+                <strong>Entre no Google Group</strong>
+                <p>Clique no botão do grupo do app desejado e toque em <strong>"Participar do grupo"</strong>.</p>
+              </div>
+            </div>
+            <div class="side-step-item">
+              <div class="step-num" aria-hidden="true">2</div>
+              <div>
+                <strong>Volte aqui e aceite o teste</strong>
+                <p>Ao retornar para esta página, o botão <strong>Participar dos Testes</strong> aparecerá liberado para você aceitar e baixar o app pela Play Store.</p>
+              </div>
+            </div>
+          </div>
+          <p class="side-tip">
+            <strong>Importante:</strong> use o mesmo e-mail (Gmail) conectado na Google Play Store do seu aparelho.
+          </p>
+        </div>
+      </details>
+
+      <!-- Menu Expansível 3: Dúvidas Rápidas (FAQ) -->
+      <details class="side-accordion" id="menu-duvidas">
+        <summary>
+          <span class="side-sum-left">
+            <span class="side-icon teal" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </span>
+            <span>Dúvidas Rápidas</span>
+          </span>
+          <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="side-body">
+          <div class="side-faq-list">
+            <details class="faq-sub">
+              <summary>
+                <span>Apareceu "App não disponível"?</span>
+                <svg class="icon sub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="faq-sub-body">
+                Verifique se você entrou no Google Group usando o <strong>mesmo Gmail</strong> da Google Play Store e clicou em "Participar do grupo". Depois, clique novamente no botão de testes.
+              </div>
+            </details>
+
+            <details class="faq-sub">
+              <summary>
+                <span>Por que entrar no grupo antes?</span>
+                <svg class="icon sub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="faq-sub-body">
+                É uma regra do teste fechado da Google Play: o convite de testador só abre para contas que já fazem parte do Google Group daquele aplicativo.
+              </div>
+            </details>
+
+            <details class="faq-sub">
+              <summary>
+                <span>Onde faço o download do app?</span>
+                <svg class="icon sub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="faq-sub-body">
+                Na própria tela de <strong>Participar do Programa de Testes</strong>, após tocar em "Tornar-se um testador", aparece o botão para baixar direto na Google Play. Mantenha o app instalado durante os 14 dias de teste!
+              </div>
+            </details>
+          </div>
+        </div>
+      </details>
+
+      <!-- Menu Expansível 4: Feedback, Suporte e Portal -->
+      <details class="side-accordion" id="menu-suporte">
+        <summary>
+          <span class="side-sum-left">
+            <span class="side-icon green" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </span>
+            <span>Feedback e Suporte</span>
+          </span>
+          <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="side-body">
+          <div class="side-support">
+            <p>Encontrou algum erro, sugestão ou dificuldade para entrar no teste? Fale com a equipe <strong>Apps linsrafa</strong>:</p>
+            <a
+              class="side-btn primary"
+              href="mailto:suportelinsrafa@gmail.com?subject=Feedback%20de%20Testes%20%E2%80%94%20Apps%20linsrafa&amp;body=Ol%C3%A1%2C%20Rafael!%0A%0A---%20Informa%C3%A7%C3%B5es%20do%20Teste%20---%0AAplicativo%20testado%3A%20%0AModelo%20do%20celular%20(opcional)%3A%20%0A------------------------------%0A%0A%5BConte%20aqui%20sua%20sugest%C3%A3o%2C%20d%C3%BAvida%20ou%20problema%20encontrado%5D"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              Enviar feedback por e-mail
+            </a>
+            <button type="button" class="side-btn outline" id="copyEmailSide">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copiar suportelinsrafa@gmail.com
+            </button>
+            <a class="side-btn outline" href="https://rafaelblack92-design.github.io/" target="_blank" rel="noopener noreferrer">
+              Portal Oficial Apps linsrafa ↗
+            </a>
+          </div>
+        </div>
+      </details>
+
+    </aside>
+
+    <!-- COLUNA PRINCIPAL (CENTRO PARA A DIREITA): FOCO TOTAL NOS APLICATIVOS -->
+    <div class="apps-stage">
+      <section id="projetos" class="stage-panel">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <div class="sec-badge" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </div>
+            <h2 id="sectionAppsTitle">Aplicativos Disponíveis para Teste</h2>
+          </div>
+          <span class="sec-counter" id="appsCounter">Carregando...</span>
+        </div>
+
+        <p class="stage-intro" id="sectionAppsDesc">
+          Escolha o aplicativo abaixo e clique primeiro para entrar no <strong>Google Group</strong>. Ao voltar para esta página, o botão do <strong>Programa de Testes</strong> aparecerá liberado em destaque.
+        </p>
+
+        <div class="quick-banner">
+          <div class="quick-banner-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Ordem obrigatória:</strong> 1º clique em <strong>Entrar no Google Group</strong> e participe com seu Gmail da Play Store &rarr; 2º <strong>volte aqui</strong> e toque no botão verde <strong>Participar do Programa de Testes</strong> que será liberado.
+          </div>
+        </div>
+
+        <!-- Cards gerados automaticamente pela lista PROJETOS_TESTE no final do arquivo -->
+        <div class="apps-grid" id="appsGrid"></div>
+
+        <div class="filter-back-bar" id="filterBackBar" hidden>
+          <a class="btn-show-all" href="?" id="showAllBtn">&larr; Ver todos os aplicativos em teste</a>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Apps linsrafa — Desenvolvido por Rafael Sales Lins. Todos os direitos reservados.</p>
+    <p><a href="https://rafaelblack92-design.github.io/" target="_blank" rel="noopener noreferrer">Voltar ao Portal Oficial Apps linsrafa</a></p>
+  </footer>
+
+  <!-- Botão flutuante Voltar ao Topo -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo da página" title="Voltar ao topo">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+    <span class="btt-label">Topo</span>
+  </button>
+
+  <!-- Modal exibido quando um link estiver vazio ou teste pausado -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+    <div class="modal-box">
+      <div class="modal-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <h3 class="modal-title" id="modalTitle">Link temporariamente indisponível</h3>
+      <p class="modal-message" id="modalMessage">
+        Este endereço ainda está sendo configurado e estará disponível em breve.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn-primary" id="closeModalBtn">Entendi</button>
+        <a href="#menu-suporte" class="modal-btn-secondary" id="modalSupportBtn" data-open-menu="menu-suporte">Falar com o Suporte</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de confirmação -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // ÁREA DE CONFIGURAÇÃO DOS PROJETOS DE TESTE — EDITE APENAS AQUI!
+    // =========================================================================
+    //
+    // COMO CONTROLAR QUAIS PROJETOS APARECEM NA PÁGINA (2 FORMAS FÁCEIS):
+    //
+    // ► FORMA 1 (Mais rápida — mudando apenas uma palavra):
+    //   Em cada projeto abaixo, altere o campo "status":
+    //     - status: "ativo"    -> Aparece normalmente para os testadores.
+    //     - status: "oculto"   -> Fica desativado e SOME completamente da página.
+    //     - status: "pausado"  -> Aparece na página com selo "Testes Pausados"
+    //                             e botões bloqueados (caso queira avisar que
+    //                             as vagas fecharam temporariamente).
+    //
+    // ► FORMA 2 (Comentando o bloco inteiro, como você preferir):
+    //   Você também pode colocar  /*  na linha "INÍCIO DO PROJETO" e  */  na
+    //   linha "FIM DO PROJETO". A página ignora o bloco comentado sem erro!
+    //
+    // ► MODO DESTAQUE AUTOMÁTICO (1 PROJETO):
+    //   Sempre que sobrar APENAS 1 projeto ativo na lista (porque você deixou
+    //   os outros como "oculto" ou comentou os blocos), o site inteiro se
+    //   transforma automaticamente para destacar SOMENTE aquele aplicativo
+    //   (título, ícone no topo e card centralizado em destaque)!
+    //
+    // ► DICA EXTRA PARA QR CODE INDIVIDUAL (SEM EDITAR O CÓDIGO):
+    //   Mesmo com os 3 projetos ativos, você pode compartilhar um link focado
+    //   em apenas um app adicionando ?app=ID no final da URL:
+    //     - ...testes.html?app=recibomeu
+    //     - ...testes.html?app=cineblend
+    //     - ...testes.html?app=jogadadavez
+    //
+    // ► ONDE MODIFICAR LINKS, LOGO OU DESCRIÇÃO DE CADA PROJETO:
+    //   - groupUrl    : Link do Google Groups (Passo 1 — exibido primeiro)
+    //   - testerUrl   : Link do Programa de Testes da Google Play (Passo 2 —
+    //                   liberado automaticamente após o clique no Google Group)
+    //   - iconImg     : Opcional — caminho de uma imagem PNG/JPG (ex: "./assets/logo-app.png")
+    //                   Se ficar vazio "", usa automaticamente o iconSvg abaixo.
+    //   - description : Texto explicativo do aplicativo no card.
+    // =========================================================================
+
+    const PROJETOS_TESTE = [
+
+      // ==================== INÍCIO DO PROJETO: RECIBO MEU ====================
+      // (Para desativar: mude status para "oculto" ou comente daqui até o FIM)
+      {
+        id: "recibomeu",
+        status: "ativo", // Opções: "ativo", "oculto" ou "pausado"
+        name: "Recibo MEU",
+        category: "Produtividade & Documentos",
+        accent: "#1565C0",
+        description: "Emissão rápida de recibos profissionais em PDF com assinatura digital, logotipo, busca automática de CEP e arquitetura 100% offline com criptografia AES-256.",
+        tags: ["100% Offline", "AES-256-GCM", "Sem Anúncios"],
+
+        // ---- LINKS DO RECIBO MEU (MODIFIQUE AQUI SE PRECISAR) ----
+        groupUrl: "https://groups.google.com/g/testadores-recibo-meu",
+        testerUrl: "https://play.google.com/apps/testing/com.linsrafa.recibomeu",
+
+        // Opcional: caminho para logo em PNG/JPG (deixe "" para usar o iconSvg)
+        iconImg: "",
+        iconSvg: `<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+          <rect width="108" height="108" fill="#1565C0"/>
+          <path fill="#062E6F" d="M71.96,27.68 L108,63.72 L108,108 L63.72,108 L36.04,80.32 L36.04,31.78 L65.98,31.78 Z"/>
+          <path fill="#FFFFFF" d="M36.04,27.68 L42.02,31.78 L48.01,27.68 L54,31.78 L54,76.22 L48.01,80.32 L42.02,76.22 L36.04,80.32 Z"/>
+          <path fill="#C2FBFF" d="M54,31.78 L59.99,27.68 L65.98,31.78 L71.96,27.68 L71.96,80.32 L65.98,76.22 L59.99,80.32 L54,76.22 Z"/>
+          <path fill="#71E2F0" d="M40.74,38.07 H54 V44.09 H40.74 Z"/>
+          <path fill="#5488A8" d="M54,38.07 H67.26 V44.09 H54 Z"/>
+          <path fill="#366796" d="M40.74,48.74 H54 V51.61 H40.74 Z M40.74,54.82 H54 V57.69 H40.74 Z M40.74,60.90 H54 V63.78 H40.74 Z M40.74,66.99 H54 V69.86 H40.74 Z"/>
+          <path fill="#121149" d="M63.02,48.74 H67.26 V51.61 H63.02 Z M63.02,54.82 H67.26 V57.69 H63.02 Z M63.02,60.90 H67.26 V63.78 H63.02 Z M63.02,66.99 H67.26 V69.86 H63.02 Z"/>
+        </svg>`
+      },
+      // ===================== FIM DO PROJETO: RECIBO MEU ======================
+
+
+      // ==================== INÍCIO DO PROJETO: CINEBLEND =====================
+      // (Para desativar: mude status para "oculto" ou comente daqui até o FIM)
+      {
+        id: "cineblend",
+        status: "ativo", // Opções: "ativo", "oculto" ou "pausado"
+        name: "CineBlend",
+        category: "Entretenimento & Cinema",
+        accent: "#D600FF",
+        description: "Curadoria cinematográfica inteligente com IA para misturar filmes e séries, descobrir títulos perfeitos e encontrar onde assistir nos streamings do Brasil.",
+        tags: ["IA Cinematográfica", "Streamings BR", "Modo Escuro Neon"],
+
+        // ---- LINKS DO CINEBLEND (MODIFIQUE AQUI SE PRECISAR) ----
+        groupUrl: "https://groups.google.com/g/testadores-do-cine-blend",
+        testerUrl: "https://play.google.com/apps/testing/com.linsrafa.cineblend",
+
+        // Opcional: caminho para logo em PNG/JPG (deixe "" para usar o iconSvg)
+        iconImg: "",
+        iconSvg: `<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cbGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00F3FF"/>
+              <stop offset="55%" stop-color="#7B61FF"/>
+              <stop offset="100%" stop-color="#D600FF"/>
+            </linearGradient>
+          </defs>
+          <rect width="108" height="108" fill="#050814"/>
+          <circle cx="54" cy="54" r="44" fill="none" stroke="url(#cbGradIcon)" stroke-width="3.2"/>
+          <path d="M47 37 C50 25 60 22 68 18 L73 24 C66 28 59 31 56 37" fill="none" stroke="url(#cbGradIcon)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M34 38 H70 L64 66 H40 Z" fill="none" stroke="url(#cbGradIcon)" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M69 44 H77 C80 44 80 60 74 60 H66" fill="none" stroke="#D600FF" stroke-width="3.2" stroke-linecap="round"/>
+          <polygon points="49,46 49,58 59,52" fill="none" stroke="url(#cbGradIcon)" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M42 66 H62 L69 83 H35 Z" fill="none" stroke="url(#cbGradIcon)" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="52" cy="76" r="3.6" fill="none" stroke="#00F3FF" stroke-width="2.4"/>
+        </svg>`
+      },
+      // ===================== FIM DO PROJETO: CINEBLEND =======================
+
+
+      // ================== INÍCIO DO PROJETO: JOGADA DA VEZ ===================
+      // (Para desativar: mude status para "oculto" ou comente daqui até o FIM)
+      {
+        id: "jogadadavez",
+        status: "ativo", // Opções: "ativo", "oculto" ou "pausado"
+        name: "Jogada da VEZ",
+        category: "Jogos & Diversão",
+        accent: "#00B8D4",
+        description: "Arenas interativas de sorteios, dados, roletas e placares para animar encontros com amigos e família — sem cadastro e com dados salvos no dispositivo.",
+        tags: ["Sem Cadastro", "Dados & Roleta", "Visual Arcade"],
+
+        // ---- LINKS DO JOGADA DA VEZ (MODIFIQUE AQUI SE PRECISAR) ----
+        groupUrl: "https://groups.google.com/g/testadores-jogada-da-vez",
+        testerUrl: "https://play.google.com/apps/testing/com.linsrafa.jogadadavez",
+
+        // Opcional: caminho para logo em PNG/JPG (deixe "" para usar o iconSvg)
+        iconImg: "",
+        iconSvg: `<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="jdvRing" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#26F2FF"/>
+              <stop offset="100%" stop-color="#00BCD4"/>
+            </linearGradient>
+          </defs>
+          <rect width="108" height="108" fill="#000000"/>
+          <circle cx="54" cy="54" r="47" fill="#000000" stroke="url(#jdvRing)" stroke-width="5"/>
+          <polygon points="18,52 36,42 62,55 44,65" fill="#3A66CC" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="18,52 44,65 44,91 18,78" fill="#365CC5" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="44,65 62,55 62,81 44,91" fill="#2B4EA8" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="24" cy="60" r="2.2" fill="#000000"/>
+          <circle cx="38" cy="67" r="2.2" fill="#000000"/>
+          <circle cx="31" cy="71.5" r="2.2" fill="#000000"/>
+          <circle cx="24" cy="76" r="2.2" fill="#000000"/>
+          <circle cx="38" cy="83" r="2.2" fill="#000000"/>
+          <polygon points="52,16 74,27 52,39 30,27" fill="#C62828" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="30,27 52,39 52,65 30,53" fill="#A82525" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="52,39 74,27 74,53 52,65" fill="#8E1B1B" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="52" cy="27.5" rx="4" ry="2.2" fill="#000000"/>
+          <path d="M71,53 L63,76 C63,80 69,83 76,83 C83,83 89,80 89,76 L81,53 Z" fill="#32B832" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="76" cy="46" r="9.5" fill="#38C738" stroke="#000000" stroke-width="2.5"/>
+        </svg>`
+      },
+      // =================== FIM DO PROJETO: JOGADA DA VEZ =====================
+
+    ];
+
+    /* =========================================================================
+       MOTOR DA PÁGINA DE TESTES (NÃO PRECISA EDITAR ABAIXO)
+       ========================================================================= */
+    (function () {
+      const STORAGE_KEY_CLICKS = "linsrafa-tester-group-clicked-v1";
+      const SUPPORT_EMAIL = "suportelinsrafa@gmail.com";
+
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const metaTheme = document.getElementById("metaThemeColor");
+      const readingProgress = document.getElementById("readingProgress");
+      const backToTop = document.getElementById("backToTop");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+      const heroEyebrow = document.getElementById("heroEyebrow");
+      const heroTitle = document.getElementById("heroTitle");
+      const heroSubtitle = document.getElementById("heroSubtitle");
+      const heroIconWrap = document.getElementById("heroIconWrap");
+
+      const sectionAppsTitle = document.getElementById("sectionAppsTitle");
+      const sectionAppsDesc = document.getElementById("sectionAppsDesc");
+      const appsCounter = document.getElementById("appsCounter");
+      const appsGrid = document.getElementById("appsGrid");
+      const sidebarAppsNav = document.getElementById("sidebarAppsNav");
+      const filterBackBar = document.getElementById("filterBackBar");
+
+      const modal = document.getElementById("infoModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalMessage = document.getElementById("modalMessage");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalSupportBtn = document.getElementById("modalSupportBtn");
+
+      const topSupportLink = document.getElementById("topSupportLink");
+      const copyEmailTop = document.getElementById("copyEmailTop");
+      const copyEmailSide = document.getElementById("copyEmailSide");
+      const toast = document.getElementById("toast");
+
+      let lastFocusedElement = null;
+      let toastTimer = null;
+
+      const SUN_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+      const MOON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      const GROUP_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+      const PLAY_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.868v16.264c0 1.24 1.356 2.002 2.417 1.358l13.214-8.132c1.003-.617 1.003-2.099 0-2.716L7.417 2.51C6.356 1.866 5 2.628 5 3.868z"/></svg>';
+      const CHECK_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      function hasUrl(url) {
+        return typeof url === "string" && url.trim().length > 0;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* Persistência local mínima do clique no Google Group */
+      function loadClickedGroups() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_CLICKS);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function markGroupClicked(appId) {
+        const state = loadClickedGroups();
+        state[appId] = true;
+        try {
+          localStorage.setItem(STORAGE_KEY_CLICKS, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function isGroupClicked(appId) {
+        return Boolean(loadClickedGroups()[appId]);
+      }
+
+      function renderAppIconHtml(app) {
+        if (hasUrl(app.iconImg)) {
+          return '<img src="' + escapeHtml(app.iconImg.trim()) + '" alt="Ícone ' + escapeHtml(app.name) + '" />';
+        }
+        return app.iconSvg || "";
+      }
+
+      /* Filtro opcional por URL (?app=recibomeu) */
+      function getUrlAppFilter() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const val = params.get("app");
+          return val ? val.trim().toLowerCase() : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      const visibleProjectsAll = PROJETOS_TESTE.filter(function (p) {
+        return p && p.status !== "oculto";
+      });
+
+      const urlFilter = getUrlAppFilter();
+      const filteredMatch = urlFilter
+        ? visibleProjectsAll.filter(function (p) { return p.id.toLowerCase() === urlFilter; })
+        : [];
+      const isFilteredByUrl = filteredMatch.length === 1;
+      const projectsToDisplay = isFilteredByUrl ? filteredMatch : visibleProjectsAll;
+
+      /* Adapta cabeçalho quando há apenas 1 projeto em destaque */
+      function syncHeroForDisplay() {
+        if (projectsToDisplay.length === 1) {
+          const single = projectsToDisplay[0];
+          document.title = "Testes Fechados — " + single.name + " | Apps linsrafa";
+          heroEyebrow.textContent = "Programa de Testes Fechados • " + single.category;
+          heroTitle.innerHTML = 'Teste o <span class="accent-word">' + escapeHtml(single.name) + "</span>";
+          heroSubtitle.innerHTML =
+            "Você foi convidado para testar o aplicativo <strong>" + escapeHtml(single.name) +
+            "</strong> antes do lançamento na Google Play. Entre no Google Group abaixo e volte para liberar o link de testador.";
+          heroIconWrap.innerHTML = renderAppIconHtml(single);
+          heroIconWrap.classList.remove("img-failed");
+
+          sectionAppsTitle.textContent = "Acesso ao Teste — " + single.name;
+          sectionAppsDesc.innerHTML =
+            "Siga a ordem abaixo: primeiro toque em <strong>Entrar no Google Group</strong>. Assim que voltar para esta página, o botão do <strong>Programa de Testes</strong> aparecerá liberado.";
+        } else {
+          document.title = "Programa de Testes — Apps linsrafa";
+        }
+
+        if (isFilteredByUrl && visibleProjectsAll.length > 1) {
+          filterBackBar.hidden = false;
+        }
+      }
+
+      /* Renderiza a lista de atalhos de projetos no menu expansível esquerdo */
+      function renderSidebarNav() {
+        sidebarAppsNav.innerHTML = "";
+
+        if (projectsToDisplay.length === 0) {
+          sidebarAppsNav.innerHTML = '<span style="font-size:0.82rem;color:var(--on-surface-variant);padding:4px 8px;">Nenhum projeto ativo</span>';
+          return;
+        }
+
+        projectsToDisplay.forEach(function (app, index) {
+          const isPaused = app.status === "pausado";
+          const unlocked = !isPaused && isGroupClicked(app.id);
+
+          let miniLabel = "Passo 1";
+          let miniClass = "nav-mini-state";
+          if (isPaused) {
+            miniLabel = "Pausado";
+          } else if (unlocked) {
+            miniLabel = "Passo 2";
+            miniClass = "nav-mini-state done";
+          }
+
+          const link = document.createElement("a");
+          link.href = "#card-" + app.id;
+          if (index === 0) link.classList.add("active");
+          link.innerHTML =
+            '<span class="nav-item-label">' +
+              '<span class="nav-dot" style="background:' + escapeHtml(app.accent) + ';"></span>' +
+              "<span>" + escapeHtml(app.name) + "</span>" +
+            "</span>" +
+            '<span class="' + miniClass + '">' + miniLabel + "</span>";
+
+          sidebarAppsNav.appendChild(link);
+        });
+      }
+
+      /* Fluxo de botões (Estado 1 -> Estado 2) dentro de cada card */
+      function buildFlowHtml(app) {
+        const isPaused = app.status === "pausado";
+        const groupReady = hasUrl(app.groupUrl);
+        const testerReady = hasUrl(app.testerUrl);
+        const unlocked = !isPaused && isGroupClicked(app.id);
+
+        if (isPaused) {
+          return (
+            '<div class="test-flow">' +
+              '<button type="button" class="btn-disabled-soft" data-modal-app="' + escapeHtml(app.name) + '" data-modal-kind="paused">' +
+                "Testes pausados temporariamente" +
+              "</button>" +
+              '<p class="flow-hint">Novas vagas para este projeto serão reabertas em breve.</p>' +
+            "</div>"
+          );
+        }
+
+        /* ESTADO 2: Após clicar no Google Group -> Botão de Testes em DESTAQUE + Grupo MENOR e ativo */
+        if (unlocked) {
+          const testerBtnHtml = testerReady
+            ? '<a class="btn-primary-action btn-tester-unlocked" href="' + escapeHtml(app.testerUrl.trim()) + '" target="_blank" rel="noopener noreferrer">' +
+                PLAY_ICON_SVG + " Participar do Programa de Testes ↗" +
+              "</a>"
+            : '<button type="button" class="btn-disabled-soft" data-modal-app="' + escapeHtml(app.name) + '" data-modal-kind="tester">' +
+                "Link de Testes em preparação" +
+              "</button>";
+
+          const compactGroupBtnHtml = groupReady
+            ? '<a class="btn-group-compact" href="' + escapeHtml(app.groupUrl.trim()) + '" target="_blank" rel="noopener noreferrer" data-group-click="' + escapeHtml(app.id) + '">' +
+                CHECK_ICON_SVG + " Reabrir Google Group (Passo 1) ↗" +
+              "</a>"
+            : '<button type="button" class="btn-group-compact" data-modal-app="' + escapeHtml(app.name) + '" data-modal-kind="group">' +
+                GROUP_ICON_SVG + " Google Group (em breve)" +
+              "</button>";
+
+          return (
+            '<div class="test-flow">' +
+              '<div class="step-indicator ready">' +
+                "<span>Passo 2 liberado • Aceite o teste</span>" +
+                '<span class="step-bar" aria-hidden="true"><span class="step-seg done"></span><span class="step-seg done"></span></span>' +
+              "</div>" +
+              testerBtnHtml +
+              compactGroupBtnHtml +
+              '<p class="flow-hint">Se aparecer "app não disponível", reabra o Google Group acima e confirme sua entrada com o mesmo Gmail da Play Store.</p>' +
+            "</div>"
+          );
+        }
+
+        /* ESTADO 1 (INICIAL): Apenas o botão principal do Google Group */
+        const groupBtnHtml = groupReady
+          ? '<a class="btn-primary-action" href="' + escapeHtml(app.groupUrl.trim()) + '" target="_blank" rel="noopener noreferrer" data-group-click="' + escapeHtml(app.id) + '">' +
+              GROUP_ICON_SVG + " Passo 1: Entrar no Google Group ↗" +
+            "</a>"
+          : '<button type="button" class="btn-disabled-soft" data-modal-app="' + escapeHtml(app.name) + '" data-modal-kind="group">' +
+              GROUP_ICON_SVG + " Passo 1: Google Group (Em breve)" +
+            "</button>";
+
+        return (
+          '<div class="test-flow">' +
+            '<div class="step-indicator">' +
+              "<span>Passo 1 de 2 • Entre no grupo primeiro</span>" +
+              '<span class="step-bar" aria-hidden="true"><span class="step-seg active"></span><span class="step-seg"></span></span>' +
+            "</div>" +
+            groupBtnHtml +
+            '<p class="flow-hint">Clique para participar do grupo e <strong>volte para esta página</strong>: o botão do programa de testes aparecerá automaticamente aqui.</p>' +
+          "</div>"
+        );
+      }
+
+      /* Renderização completa dos cards e da barra lateral */
+      function renderProjects() {
+        const activeCount = projectsToDisplay.filter(function (p) { return p.status === "ativo"; }).length;
+
+        renderSidebarNav();
+
+        if (projectsToDisplay.length === 0) {
+          appsCounter.textContent = "0 ativos no momento";
+          appsGrid.className = "apps-grid";
+          appsGrid.innerHTML =
+            '<div class="empty-state">' +
+              "<h3>Nenhum teste aberto no momento</h3>" +
+              "<p>No momento todos os ciclos de testes estão pausados ou concluídos. Visite o portal oficial da Apps linsrafa para conferir os aplicativos já publicados na Google Play.</p>" +
+            "</div>";
+          return;
+        }
+
+        if (projectsToDisplay.length === 1) {
+          appsCounter.textContent = activeCount === 1 ? "Projeto em destaque" : "Testes pausados";
+          appsGrid.className = "apps-grid single-focus";
+        } else {
+          appsCounter.textContent = activeCount + (activeCount === 1 ? " teste aberto" : " testes abertos");
+          appsGrid.className = "apps-grid";
+        }
+
+        appsGrid.innerHTML = "";
+
+        projectsToDisplay.forEach(function (app) {
+          const isPaused = app.status === "pausado";
+          const unlocked = !isPaused && isGroupClicked(app.id);
+
+          const card = document.createElement("article");
+          card.id = "card-" + app.id;
+          card.className = "app-card" + (isPaused ? " is-paused" : "");
+          card.setAttribute("data-app-card", app.id);
+          card.style.setProperty("--app-accent", app.accent);
+
+          let statusHtml = "";
+          if (isPaused) {
+            statusHtml = '<span class="status-badge paused"><span class="status-dot"></span>Testes pausados</span>';
+          } else if (unlocked) {
+            statusHtml = '<span class="status-badge step2"><span class="status-dot"></span>Passo 2 liberado</span>';
+          } else {
+            statusHtml = '<span class="status-badge open"><span class="status-dot"></span>Testes abertos</span>';
+          }
+
+          const tagsHtml = (app.tags || []).map(function (t) {
+            return '<span class="app-tag">' + escapeHtml(t) + "</span>";
+          }).join("");
+
+          card.innerHTML =
+            '<div class="app-card-top">' +
+              '<div class="app-card-icon" aria-hidden="true">' + renderAppIconHtml(app) + "</div>" +
+              '<div class="app-card-head">' +
+                '<h3 class="app-card-title">' + escapeHtml(app.name) + "</h3>" +
+                '<span class="app-category">' + escapeHtml(app.category) + "</span>" +
+                statusHtml +
+              "</div>" +
+            "</div>" +
+            '<p class="app-desc">' + escapeHtml(app.description) + "</p>" +
+            '<div class="app-tags">' + tagsHtml + "</div>" +
+            buildFlowHtml(app);
+
+          appsGrid.appendChild(card);
+        });
+      }
+
+      /* Abre automaticamente um menu expansível lateral quando clicado via atalho */
+      function openSideMenuById(menuId) {
+        const el = document.getElementById(menuId);
+        if (el && el.tagName === "DETAILS") {
+          el.open = true;
+        }
+      }
+
+      topSupportLink.addEventListener("click", function () {
+        openSideMenuById("menu-suporte");
+      });
+
+      /* Cliques globais: Passo 1 (Google Group), Modais e Atalhos para Menus Laterais */
+      document.addEventListener("click", function (event) {
+        const menuTrigger = event.target.closest("[data-open-menu]");
+        if (menuTrigger) {
+          openSideMenuById(menuTrigger.getAttribute("data-open-menu"));
+        }
+
+        const groupTrigger = event.target.closest("[data-group-click]");
+        if (groupTrigger) {
+          const appId = groupTrigger.getAttribute("data-group-click");
+          const wasUnlocked = isGroupClicked(appId);
+          markGroupClicked(appId);
+
+          setTimeout(function () {
+            renderProjects();
+            if (!wasUnlocked) {
+              showToast("Passo 2 liberado! Volte aqui após entrar no grupo.");
+            }
+          }, 180);
+          return;
+        }
+
+        const modalTrigger = event.target.closest("[data-modal-app]");
+        if (modalTrigger) {
+          openModal(
+            modalTrigger.getAttribute("data-modal-app"),
+            modalTrigger.getAttribute("data-modal-kind")
+          );
+        }
+      });
+
+      /* Re-sincroniza ao voltar para a aba no celular */
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+          renderProjects();
+        }
+      });
+
+      /* Modal informativo */
+      function openModal(appName, kind) {
+        lastFocusedElement = document.activeElement;
+
+        if (kind === "paused") {
+          modalTitle.textContent = "Testes pausados";
+          modalMessage.textContent =
+            "O ciclo de testes do aplicativo " + appName + " está temporariamente pausado. Caso queira participar da próxima rodada, entre em contato pelo suporte.";
+        } else if (kind === "group") {
+          modalTitle.textContent = "Grupo em configuração";
+          modalMessage.textContent =
+            "O link do Google Group para o aplicativo " + appName + " ainda não foi publicado nesta página. Em breve ele estará disponível!";
+        } else {
+          modalTitle.textContent = "Link de testes em preparação";
+          modalMessage.textContent =
+            "O link do Programa de Testes da Google Play para o aplicativo " + appName + " ainda está sendo configurado. Volte em breve!";
+        }
+
+        modal.classList.add("open");
+        closeModalBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      closeModalBtn.addEventListener("click", closeModal);
+      modalSupportBtn.addEventListener("click", function () {
+        closeModal();
+        openSideMenuById("menu-suporte");
+      });
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal.classList.contains("open")) {
+          closeModal();
+        }
+      });
+
+      /* Tema Claro / Escuro sincronizado com o portal via linsrafa-theme */
+      try {
+        const saved = localStorage.getItem("linsrafa-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+
+      function isDarkNow() {
+        const manual = root.getAttribute("data-theme");
+        if (manual === "dark") return true;
+        if (manual === "light") return false;
+        return media.matches;
+      }
+
+      function syncThemeUI() {
+        const dark = isDarkNow();
+        themeIcon.innerHTML = dark ? SUN_SVG : MOON_SVG;
+        themeLabel.textContent = dark ? "Claro" : "Escuro";
+        if (metaTheme) {
+          metaTheme.setAttribute("content", dark ? "#08101E" : "#0D2042");
+        }
+      }
+
+      themeBtn.addEventListener("click", function () {
+        const next = isDarkNow() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("linsrafa-theme", next);
+        } catch (e) {}
+        syncThemeUI();
+      });
+
+      media.addEventListener("change", syncThemeUI);
+      syncThemeUI();
+
+      /* Progresso de leitura + Voltar ao Topo */
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        readingProgress.style.width = pct.toFixed(1) + "%";
+        backToTop.classList.toggle("visible", scrollTop > 260);
+      }
+
+      backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      window.addEventListener("resize", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* Copiar e-mail com toast */
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2800);
+      }
+
+      function copySupportEmail() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SUPPORT_EMAIL).then(function () {
+            showToast("E-mail copiado: " + SUPPORT_EMAIL);
+          }).catch(function () {
+            showToast("E-mail: " + SUPPORT_EMAIL);
+          });
+        } else {
+          showToast("E-mail: " + SUPPORT_EMAIL);
+        }
+      }
+
+      copyEmailTop.addEventListener("click", copySupportEmail);
+      copyEmailSide.addEventListener("click", copySupportEmail);
+
+      syncHeroForDisplay();
+      renderProjects();
+    })();
+  </script>
+</body>
+</html>
