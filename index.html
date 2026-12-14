@@ -9,7 +9,12 @@
   <meta property="og:title" content="Programa de Testes — Apps linsrafa" />
   <meta property="og:description" content="Participe dos testes fechados dos novos aplicativos Android da Apps linsrafa em 2 passos simples." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="./assets/capa-linsrafa.jpg" />
+  <meta property="og:url" content="https://rafaelblack92-design.github.io/testadoreslinsrafa/" />
+  <meta property="og:image" content="https://rafaelblack92-design.github.io/testadoreslinsrafa/assets/capa-linsrafa.jpg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="576" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://rafaelblack92-design.github.io/testadoreslinsrafa/assets/capa-linsrafa.jpg" />
   <link rel="icon" type="image/jpeg" href="./assets/logo-linsrafa.jpg" />
   <link rel="apple-touch-icon" href="./assets/logo-linsrafa.jpg" />
   <style>
@@ -691,6 +696,11 @@
       color: var(--on-success-container);
     }
 
+    .nav-mini-state.published {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
     /* Passo a passo dentro do menu expansível lateral */
     .side-steps {
       display: flex;
@@ -1091,6 +1101,11 @@
       color: var(--on-warning-container);
     }
 
+    .status-badge.published {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
     .status-dot {
       width: 7px;
       height: 7px;
@@ -1122,6 +1137,35 @@
       background: color-mix(in srgb, var(--surface) 80%, transparent);
       color: var(--on-surface-variant);
       border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+
+    /* Sugestões do que testar no app */
+    .test-focus {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      border: 1px solid color-mix(in srgb, var(--outline) 48%, transparent);
+    }
+
+    .test-focus-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      margin-bottom: 5px;
+      letter-spacing: 0.01em;
+    }
+
+    .test-focus ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.79rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .test-focus li + li {
+      margin-top: 3px;
     }
 
     /* =========================================================================
@@ -1210,6 +1254,13 @@
       animation: unlockPop 0.32s ease;
     }
 
+    /* Botão para app já publicado na Google Play */
+    .btn-primary-action.btn-play-published {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: 0 5px 16px color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
     @keyframes unlockPop {
       0% {
         opacity: 0;
@@ -1280,6 +1331,132 @@
       color: var(--on-surface-variant);
       line-height: 1.45;
       text-align: center;
+    }
+
+    .days-notice {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .btn-already-member {
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      margin: 0 auto;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-text);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-already-member:hover {
+      filter: brightness(0.85);
+    }
+
+    /* Rodapé discreto do card: Feedback do app + Compartilhar */
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed color-mix(in srgb, var(--outline) 55%, transparent);
+    }
+
+    .card-mini-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .card-mini-action:hover {
+      background: color-mix(in srgb, var(--primary-container) 65%, transparent);
+      color: var(--on-primary-container);
+    }
+
+    /* Modo Desenvolvedor / Divulgação (?dev=1) */
+    .dev-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 42%, transparent);
+      font-size: 0.84rem;
+    }
+
+    .dev-banner[hidden] {
+      display: none;
+    }
+
+    .dev-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dev-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .dev-btn:hover {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .dev-card-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--tertiary-container) 55%, var(--surface));
+      border: 1px dashed color-mix(in srgb, var(--tertiary) 55%, transparent);
     }
 
     .filter-back-bar {
@@ -1560,19 +1737,57 @@
         display: none;
       }
       .hero {
-        padding: 24px 16px 38px;
+        padding: 16px 14px 28px;
       }
       .hero-main {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
         gap: 12px;
       }
+      .app-icon-wrap {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+      }
+      .hero h1 {
+        font-size: 1.38rem;
+        margin-bottom: 4px;
+      }
+      .hero p {
+        font-size: 0.85rem;
+        line-height: 1.45;
+      }
+      .trust-pills {
+        margin-top: 8px;
+        gap: 6px;
+      }
+      .pill {
+        font-size: 0.72rem;
+        padding: 3px 9px;
+      }
       .hero-meta-box {
-        width: 100%;
+        display: none;
+      }
+      .stage-panel {
+        padding: 16px 14px;
+      }
+      .stage-intro {
+        display: none;
       }
       .quick-banner {
-        flex-direction: column;
+        flex-direction: row;
         align-items: flex-start;
+        padding: 10px 12px;
+        font-size: 0.81rem;
+        margin-bottom: 14px;
+      }
+      .quick-banner-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+      }
+      .dev-card-bar {
+        grid-template-columns: 1fr;
       }
       .back-to-top {
         right: 14px;
@@ -1682,9 +1897,9 @@
             </span>
             <span class="pill">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
               </svg>
-              100% Oficial e Gratuito
+              Manter 14 dias instalado
             </span>
           </div>
         </div>
@@ -1893,11 +2108,14 @@
             </svg>
           </div>
           <div>
-            <strong>Ordem obrigatória:</strong> 1º clique em <strong>Entrar no Google Group</strong> e participe com seu Gmail da Play Store &rarr; 2º <strong>volte aqui</strong> e toque no botão verde <strong>Participar do Programa de Testes</strong> que será liberado.
+            <strong>Ordem obrigatória:</strong> 1º entre no <strong>Google Group</strong> com o mesmo Gmail da Play Store &rarr; 2º <strong>volte aqui</strong> e aceite o teste &rarr; 3º <strong>mantenha o app instalado por 14 dias</strong>.
           </div>
         </div>
 
-        <!-- Cards gerados automaticamente pela lista PROJETOS_TESTE no final do arquivo -->
+        <!-- Barra exclusiva do Modo Desenvolvedor / Divulgação (?dev=1) -->
+        <div class="dev-banner" id="devBanner" hidden></div>
+
+        <!-- Cards gerados automaticamente pela lista PROJETOS_TESTE em projetos.js -->
         <div class="apps-grid" id="appsGrid"></div>
 
         <div class="filter-back-bar" id="filterBackBar" hidden>
@@ -1943,172 +2161,32 @@
   <!-- Toast de confirmação -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Lista de projetos e configurações (edite apenas projetos.js) -->
+  <script src="./projetos.js"></script>
+
   <script>
-    // =========================================================================
-    // ÁREA DE CONFIGURAÇÃO DOS PROJETOS DE TESTE — EDITE APENAS AQUI!
-    // =========================================================================
-    //
-    // COMO CONTROLAR QUAIS PROJETOS APARECEM NA PÁGINA (2 FORMAS FÁCEIS):
-    //
-    // ► FORMA 1 (Mais rápida — mudando apenas uma palavra):
-    //   Em cada projeto abaixo, altere o campo "status":
-    //     - status: "ativo"    -> Aparece normalmente para os testadores.
-    //     - status: "oculto"   -> Fica desativado e SOME completamente da página.
-    //     - status: "pausado"  -> Aparece na página com selo "Testes Pausados"
-    //                             e botões bloqueados (caso queira avisar que
-    //                             as vagas fecharam temporariamente).
-    //
-    // ► FORMA 2 (Comentando o bloco inteiro, como você preferir):
-    //   Você também pode colocar  /*  na linha "INÍCIO DO PROJETO" e  */  na
-    //   linha "FIM DO PROJETO". A página ignora o bloco comentado sem erro!
-    //
-    // ► MODO DESTAQUE AUTOMÁTICO (1 PROJETO):
-    //   Sempre que sobrar APENAS 1 projeto ativo na lista (porque você deixou
-    //   os outros como "oculto" ou comentou os blocos), o site inteiro se
-    //   transforma automaticamente para destacar SOMENTE aquele aplicativo
-    //   (título, ícone no topo e card centralizado em destaque)!
-    //
-    // ► DICA EXTRA PARA QR CODE INDIVIDUAL (SEM EDITAR O CÓDIGO):
-    //   Mesmo com os 3 projetos ativos, você pode compartilhar um link focado
-    //   em apenas um app adicionando ?app=ID no final da URL:
-    //     - ...testes.html?app=recibomeu
-    //     - ...testes.html?app=cineblend
-    //     - ...testes.html?app=jogadadavez
-    //
-    // ► ONDE MODIFICAR LINKS, LOGO OU DESCRIÇÃO DE CADA PROJETO:
-    //   - groupUrl    : Link do Google Groups (Passo 1 — exibido primeiro)
-    //   - testerUrl   : Link do Programa de Testes da Google Play (Passo 2 —
-    //                   liberado automaticamente após o clique no Google Group)
-    //   - iconImg     : Opcional — caminho de uma imagem PNG/JPG (ex: "./assets/logo-app.png")
-    //                   Se ficar vazio "", usa automaticamente o iconSvg abaixo.
-    //   - description : Texto explicativo do aplicativo no card.
-    // =========================================================================
-
-    const PROJETOS_TESTE = [
-
-      // ==================== INÍCIO DO PROJETO: RECIBO MEU ====================
-      // (Para desativar: mude status para "oculto" ou comente daqui até o FIM)
-      {
-        id: "recibomeu",
-        status: "ativo", // Opções: "ativo", "oculto" ou "pausado"
-        name: "Recibo MEU",
-        category: "Produtividade & Documentos",
-        accent: "#1565C0",
-        description: "Emissão rápida de recibos profissionais em PDF com assinatura digital, logotipo, busca automática de CEP e arquitetura 100% offline com criptografia AES-256.",
-        tags: ["100% Offline", "AES-256-GCM", "Sem Anúncios"],
-
-        // ---- LINKS DO RECIBO MEU (MODIFIQUE AQUI SE PRECISAR) ----
-        groupUrl: "https://groups.google.com/g/testadores-recibo-meu",
-        testerUrl: "https://play.google.com/apps/testing/com.linsrafa.recibomeu",
-
-        // Opcional: caminho para logo em PNG/JPG (deixe "" para usar o iconSvg)
-        iconImg: "",
-        iconSvg: `<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
-          <rect width="108" height="108" fill="#1565C0"/>
-          <path fill="#062E6F" d="M71.96,27.68 L108,63.72 L108,108 L63.72,108 L36.04,80.32 L36.04,31.78 L65.98,31.78 Z"/>
-          <path fill="#FFFFFF" d="M36.04,27.68 L42.02,31.78 L48.01,27.68 L54,31.78 L54,76.22 L48.01,80.32 L42.02,76.22 L36.04,80.32 Z"/>
-          <path fill="#C2FBFF" d="M54,31.78 L59.99,27.68 L65.98,31.78 L71.96,27.68 L71.96,80.32 L65.98,76.22 L59.99,80.32 L54,76.22 Z"/>
-          <path fill="#71E2F0" d="M40.74,38.07 H54 V44.09 H40.74 Z"/>
-          <path fill="#5488A8" d="M54,38.07 H67.26 V44.09 H54 Z"/>
-          <path fill="#366796" d="M40.74,48.74 H54 V51.61 H40.74 Z M40.74,54.82 H54 V57.69 H40.74 Z M40.74,60.90 H54 V63.78 H40.74 Z M40.74,66.99 H54 V69.86 H40.74 Z"/>
-          <path fill="#121149" d="M63.02,48.74 H67.26 V51.61 H63.02 Z M63.02,54.82 H67.26 V57.69 H63.02 Z M63.02,60.90 H67.26 V63.78 H63.02 Z M63.02,66.99 H67.26 V69.86 H63.02 Z"/>
-        </svg>`
-      },
-      // ===================== FIM DO PROJETO: RECIBO MEU ======================
-
-
-      // ==================== INÍCIO DO PROJETO: CINEBLEND =====================
-      // (Para desativar: mude status para "oculto" ou comente daqui até o FIM)
-      {
-        id: "cineblend",
-        status: "ativo", // Opções: "ativo", "oculto" ou "pausado"
-        name: "CineBlend",
-        category: "Entretenimento & Cinema",
-        accent: "#D600FF",
-        description: "Curadoria cinematográfica inteligente com IA para misturar filmes e séries, descobrir títulos perfeitos e encontrar onde assistir nos streamings do Brasil.",
-        tags: ["IA Cinematográfica", "Streamings BR", "Modo Escuro Neon"],
-
-        // ---- LINKS DO CINEBLEND (MODIFIQUE AQUI SE PRECISAR) ----
-        groupUrl: "https://groups.google.com/g/testadores-do-cine-blend",
-        testerUrl: "https://play.google.com/apps/testing/com.linsrafa.cineblend",
-
-        // Opcional: caminho para logo em PNG/JPG (deixe "" para usar o iconSvg)
-        iconImg: "",
-        iconSvg: `<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="cbGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#00F3FF"/>
-              <stop offset="55%" stop-color="#7B61FF"/>
-              <stop offset="100%" stop-color="#D600FF"/>
-            </linearGradient>
-          </defs>
-          <rect width="108" height="108" fill="#050814"/>
-          <circle cx="54" cy="54" r="44" fill="none" stroke="url(#cbGradIcon)" stroke-width="3.2"/>
-          <path d="M47 37 C50 25 60 22 68 18 L73 24 C66 28 59 31 56 37" fill="none" stroke="url(#cbGradIcon)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M34 38 H70 L64 66 H40 Z" fill="none" stroke="url(#cbGradIcon)" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M69 44 H77 C80 44 80 60 74 60 H66" fill="none" stroke="#D600FF" stroke-width="3.2" stroke-linecap="round"/>
-          <polygon points="49,46 49,58 59,52" fill="none" stroke="url(#cbGradIcon)" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M42 66 H62 L69 83 H35 Z" fill="none" stroke="url(#cbGradIcon)" stroke-width="3.2" stroke-linejoin="round"/>
-          <circle cx="52" cy="76" r="3.6" fill="none" stroke="#00F3FF" stroke-width="2.4"/>
-        </svg>`
-      },
-      // ===================== FIM DO PROJETO: CINEBLEND =======================
-
-
-      // ================== INÍCIO DO PROJETO: JOGADA DA VEZ ===================
-      // (Para desativar: mude status para "oculto" ou comente daqui até o FIM)
-      {
-        id: "jogadadavez",
-        status: "ativo", // Opções: "ativo", "oculto" ou "pausado"
-        name: "Jogada da VEZ",
-        category: "Jogos & Diversão",
-        accent: "#00B8D4",
-        description: "Arenas interativas de sorteios, dados, roletas e placares para animar encontros com amigos e família — sem cadastro e com dados salvos no dispositivo.",
-        tags: ["Sem Cadastro", "Dados & Roleta", "Visual Arcade"],
-
-        // ---- LINKS DO JOGADA DA VEZ (MODIFIQUE AQUI SE PRECISAR) ----
-        groupUrl: "https://groups.google.com/g/testadores-jogada-da-vez",
-        testerUrl: "https://play.google.com/apps/testing/com.linsrafa.jogadadavez",
-
-        // Opcional: caminho para logo em PNG/JPG (deixe "" para usar o iconSvg)
-        iconImg: "",
-        iconSvg: `<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="jdvRing" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#26F2FF"/>
-              <stop offset="100%" stop-color="#00BCD4"/>
-            </linearGradient>
-          </defs>
-          <rect width="108" height="108" fill="#000000"/>
-          <circle cx="54" cy="54" r="47" fill="#000000" stroke="url(#jdvRing)" stroke-width="5"/>
-          <polygon points="18,52 36,42 62,55 44,65" fill="#3A66CC" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="18,52 44,65 44,91 18,78" fill="#365CC5" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="44,65 62,55 62,81 44,91" fill="#2B4EA8" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="24" cy="60" r="2.2" fill="#000000"/>
-          <circle cx="38" cy="67" r="2.2" fill="#000000"/>
-          <circle cx="31" cy="71.5" r="2.2" fill="#000000"/>
-          <circle cx="24" cy="76" r="2.2" fill="#000000"/>
-          <circle cx="38" cy="83" r="2.2" fill="#000000"/>
-          <polygon points="52,16 74,27 52,39 30,27" fill="#C62828" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="30,27 52,39 52,65 30,53" fill="#A82525" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="52,39 74,27 74,53 52,65" fill="#8E1B1B" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <ellipse cx="52" cy="27.5" rx="4" ry="2.2" fill="#000000"/>
-          <path d="M71,53 L63,76 C63,80 69,83 76,83 C83,83 89,80 89,76 L81,53 Z" fill="#32B832" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="76" cy="46" r="9.5" fill="#38C738" stroke="#000000" stroke-width="2.5"/>
-        </svg>`
-      },
-      // =================== FIM DO PROJETO: JOGADA DA VEZ =====================
-
-    ];
 
     /* =========================================================================
-       MOTOR DA PÁGINA DE TESTES (NÃO PRECISA EDITAR ABAIXO)
+       MOTOR DA PÁGINA DE TESTES (OS PROJETOS FICAM EM projetos.js)
        ========================================================================= */
     (function () {
+      const SITE_CONFIG = Object.assign(
+        {
+          siteUrl: "https://rafaelblack92-design.github.io/testadoreslinsrafa/",
+          supportEmail: "suportelinsrafa@gmail.com",
+          resetMinutes: 20,
+          goatCounterUrl: ""
+        },
+        window.SITE_CONFIG || {}
+      );
+      const PROJETOS_TESTE = Array.isArray(window.PROJETOS_TESTE) ? window.PROJETOS_TESTE : [];
+
       const STORAGE_KEY_CLICKS = "linsrafa-tester-group-clicked-v2";
       const LEGACY_STORAGE_KEY_CLICKS = "linsrafa-tester-group-clicked-v1";
-      const CLICK_RESET_MS = 20 * 60 * 1000; // Reset automático após 20 minutos
-      const SUPPORT_EMAIL = "suportelinsrafa@gmail.com";
+      const RESET_MINUTES = Number(SITE_CONFIG.resetMinutes) > 0 ? Number(SITE_CONFIG.resetMinutes) : 20;
+      const CLICK_RESET_MS = RESET_MINUTES * 60 * 1000;
+      const SUPPORT_EMAIL = SITE_CONFIG.supportEmail || "suportelinsrafa@gmail.com";
+      const SITE_URL = String(SITE_CONFIG.siteUrl || "https://rafaelblack92-design.github.io/testadoreslinsrafa/").replace(/\/+$/, "") + "/";
 
       const root = document.documentElement;
       const themeBtn = document.getElementById("themeToggle");
@@ -2127,6 +2205,7 @@
       const sectionAppsTitle = document.getElementById("sectionAppsTitle");
       const sectionAppsDesc = document.getElementById("sectionAppsDesc");
       const appsCounter = document.getElementById("appsCounter");
+      const devBanner = document.getElementById("devBanner");
       const appsGrid = document.getElementById("appsGrid");
       const sidebarAppsNav = document.getElementById("sidebarAppsNav");
       const filterBackBar = document.getElementById("filterBackBar");
@@ -2150,6 +2229,10 @@
       const GROUP_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
       const PLAY_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.868v16.264c0 1.24 1.356 2.002 2.417 1.358l13.214-8.132c1.003-.617 1.003-2.099 0-2.716L7.417 2.51C6.356 1.866 5 2.628 5 3.868z"/></svg>';
       const CHECK_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+      const MAIL_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+      const SHARE_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+      const COPY_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      const CALENDAR_ICON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
 
       function hasUrl(url) {
         return typeof url === "string" && url.trim().length > 0;
@@ -2162,6 +2245,15 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      /* Métricas leves sem cookies (opcional — só carrega se configurado em projetos.js) */
+      if (hasUrl(SITE_CONFIG.goatCounterUrl) && /^https:\/\//i.test(SITE_CONFIG.goatCounterUrl.trim())) {
+        const gcScript = document.createElement("script");
+        gcScript.async = true;
+        gcScript.setAttribute("data-goatcounter", SITE_CONFIG.goatCounterUrl.trim());
+        gcScript.src = "https://gc.zgo.at/count.js";
+        document.head.appendChild(gcScript);
       }
 
       /* Limpa a chave antiga salva permanentemente no localStorage */
@@ -2193,7 +2285,7 @@
         return { valid: valid, changed: changed };
       }
 
-      /* Persistência apenas na sessão atual + reset automático após 20 minutos */
+      /* Persistência apenas na sessão atual + reset automático após X minutos */
       function loadClickedGroups() {
         try {
           const raw = sessionStorage.getItem(STORAGE_KEY_CLICKS);
@@ -2259,44 +2351,164 @@
         return app.iconSvg || "";
       }
 
-      /* Filtro opcional por URL (?app=recibomeu) */
-      function getUrlAppFilter() {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const val = params.get("app");
-          return val ? val.trim().toLowerCase() : "";
-        } catch (e) {
-          return "";
+      function getAppDirectUrl(appId) {
+        return SITE_URL + "?app=" + encodeURIComponent(appId);
+      }
+
+      function buildFeedbackMailto(app) {
+        const subject = "Feedback — " + app.name + " (Apps linsrafa)";
+        const body =
+          "Olá, Rafael!\n\n" +
+          "--- Informações do Teste ---\n" +
+          "Aplicativo: " + app.name + "\n" +
+          "Modelo do celular (opcional): \n" +
+          "----------------------------\n\n" +
+          "[Conte aqui sua sugestão, dúvida ou problema encontrado]";
+        return (
+          "mailto:" + encodeURIComponent(SUPPORT_EMAIL) +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(body)
+        );
+      }
+
+      function buildWhatsAppInvite(app) {
+        const url = getAppDirectUrl(app.id);
+        if (app.status === "publicado" && hasUrl(app.playStoreUrl)) {
+          return (
+            "O aplicativo *" + app.name + "* (Apps linsrafa) já está disponível na Google Play! 🚀\n\n" +
+            "Baixe por aqui: " + app.playStoreUrl.trim()
+          );
+        }
+        return (
+          "Olá! Pode me ajudar testando meu novo aplicativo *" + app.name + "* antes do lançamento na Google Play? 🙌\n\n" +
+          "É super rápido e 100% gratuito:\n" +
+          "1️⃣ Acesse o link abaixo e entre no Google Group (com o mesmo Gmail da Play Store)\n" +
+          "2️⃣ Volte para a página e aceite o convite no botão verde para baixar pela Play Store\n" +
+          "3️⃣ Só manter o app instalado por 14 dias para validar o teste!\n\n" +
+          "👉 " + url
+        );
+      }
+
+      function buildAllAppsWhatsAppInvite() {
+        return (
+          "Olá! Estou recrutando testadores para os novos aplicativos Android da *Apps linsrafa* antes do lançamento oficial na Google Play 🙌\n\n" +
+          "É 100% gratuito, leva 1 minuto (Passo 1: Google Group → Passo 2: Play Store) e só precisa manter instalado por 14 dias:\n\n" +
+          "👉 " + SITE_URL
+        );
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopyText(text, successMsg);
+          });
+        } else {
+          fallbackCopyText(text, successMsg);
         }
       }
+
+      function fallbackCopyText(text, successMsg) {
+        try {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+          showToast(successMsg);
+        } catch (e) {
+          showToast("Não foi possível copiar automaticamente.");
+        }
+      }
+
+      function shareApp(app) {
+        const url = getAppDirectUrl(app.id);
+        const text = app.status === "publicado"
+          ? "Confira o app " + app.name + " da Apps linsrafa!"
+          : "Ajude a testar o app " + app.name + " (Apps linsrafa) na Google Play!";
+
+        if (navigator.share) {
+          navigator.share({
+            title: app.name + " — Apps linsrafa",
+            text: text,
+            url: url
+          }).catch(function () {});
+          return;
+        }
+
+        copyTextToClipboard(url, "Link do " + app.name + " copiado!");
+      }
+
+      /* Parâmetros de URL (?app=recibomeu e ?dev=1) */
+      function getUrlParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          return {
+            app: params.get("app") ? params.get("app").trim().toLowerCase() : "",
+            dev: params.get("dev") === "1"
+          };
+        } catch (e) {
+          return { app: "", dev: false };
+        }
+      }
+
+      const urlParams = getUrlParams();
+      const isDevMode = urlParams.dev;
 
       const visibleProjectsAll = PROJETOS_TESTE.filter(function (p) {
         return p && p.status !== "oculto";
       });
 
-      const urlFilter = getUrlAppFilter();
-      const filteredMatch = urlFilter
-        ? visibleProjectsAll.filter(function (p) { return p.id.toLowerCase() === urlFilter; })
+      const filteredMatch = urlParams.app
+        ? visibleProjectsAll.filter(function (p) { return p.id.toLowerCase() === urlParams.app; })
         : [];
       const isFilteredByUrl = filteredMatch.length === 1;
       const projectsToDisplay = isFilteredByUrl ? filteredMatch : visibleProjectsAll;
+
+      function findProjectById(appId) {
+        return visibleProjectsAll.find(function (p) { return p.id === appId; }) || null;
+      }
+
+      /* Renderiza barra do Modo Divulgação (?dev=1) */
+      function renderDevBanner() {
+        if (!isDevMode) {
+          devBanner.hidden = true;
+          return;
+        }
+        devBanner.hidden = false;
+        const exitHref = isFilteredByUrl ? ("?app=" + encodeURIComponent(urlParams.app)) : window.location.pathname;
+        devBanner.innerHTML =
+          "<div><strong>Modo Divulgação (?dev=1)</strong> — Copie convites prontos para WhatsApp ou links diretos de cada app abaixo.</div>" +
+          '<div class="dev-banner-actions">' +
+            '<button type="button" class="dev-btn" data-copy-all-invite="1">' + COPY_ICON_SVG + " Convite (todos os apps)</button>" +
+            '<a class="dev-btn" href="' + escapeHtml(exitHref) + '">Sair do modo dev</a>' +
+          "</div>";
+      }
 
       /* Adapta cabeçalho quando há apenas 1 projeto em destaque */
       function syncHeroForDisplay() {
         if (projectsToDisplay.length === 1) {
           const single = projectsToDisplay[0];
-          document.title = "Testes Fechados — " + single.name + " | Apps linsrafa";
-          heroEyebrow.textContent = "Programa de Testes Fechados • " + single.category;
-          heroTitle.innerHTML = 'Teste o <span class="accent-word">' + escapeHtml(single.name) + "</span>";
-          heroSubtitle.innerHTML =
-            "Você foi convidado para testar o aplicativo <strong>" + escapeHtml(single.name) +
-            "</strong> antes do lançamento na Google Play. Entre no Google Group abaixo e volte para liberar o link de testador.";
+          const isPublished = single.status === "publicado";
+
+          document.title = (isPublished ? "Download Oficial — " : "Testes Fechados — ") + single.name + " | Apps linsrafa";
+          heroEyebrow.textContent = (isPublished ? "Disponível na Google Play • " : "Programa de Testes Fechados • ") + single.category;
+          heroTitle.innerHTML = (isPublished ? "Conheça o " : "Teste o ") + '<span class="accent-word">' + escapeHtml(single.name) + "</span>";
+          heroSubtitle.innerHTML = isPublished
+            ? "O aplicativo <strong>" + escapeHtml(single.name) + "</strong> já está publicado oficialmente na Google Play. Toque abaixo para baixar!"
+            : "Você foi convidado para testar <strong>" + escapeHtml(single.name) + "</strong> antes do lançamento. Entre no Google Group e volte aqui para baixar pela Play Store.";
           heroIconWrap.innerHTML = renderAppIconHtml(single);
           heroIconWrap.classList.remove("img-failed");
 
-          sectionAppsTitle.textContent = "Acesso ao Teste — " + single.name;
-          sectionAppsDesc.innerHTML =
-            "Siga a ordem abaixo: primeiro toque em <strong>Entrar no Google Group</strong>. Assim que voltar para esta página, o botão do <strong>Programa de Testes</strong> aparecerá liberado.";
+          sectionAppsTitle.textContent = (isPublished ? "Download — " : "Acesso ao Teste — ") + single.name;
+          sectionAppsDesc.innerHTML = isPublished
+            ? "O ciclo de testes foi concluído e o aplicativo já está disponível oficialmente na Google Play."
+            : "Siga a ordem abaixo: primeiro toque em <strong>Entrar no Google Group</strong>. Assim que voltar para esta página, o botão do <strong>Programa de Testes</strong> aparecerá liberado.";
         } else {
           document.title = "Programa de Testes — Apps linsrafa";
         }
@@ -2317,11 +2529,15 @@
 
         projectsToDisplay.forEach(function (app, index) {
           const isPaused = app.status === "pausado";
-          const unlocked = !isPaused && isGroupClicked(app.id);
+          const isPublished = app.status === "publicado";
+          const unlocked = !isPaused && !isPublished && isGroupClicked(app.id);
 
           let miniLabel = "Passo 1";
           let miniClass = "nav-mini-state";
-          if (isPaused) {
+          if (isPublished) {
+            miniLabel = "Publicado";
+            miniClass = "nav-mini-state published";
+          } else if (isPaused) {
             miniLabel = "Pausado";
           } else if (unlocked) {
             miniLabel = "Passo 2";
@@ -2342,12 +2558,48 @@
         });
       }
 
-      /* Fluxo de botões (Estado 1 -> Estado 2) dentro de cada card */
+      function buildTestFocusHtml(app) {
+        if (app.status !== "ativo" || !Array.isArray(app.testFocus) || app.testFocus.length === 0) {
+          return "";
+        }
+        const items = app.testFocus
+          .filter(function (item) { return typeof item === "string" && item.trim().length > 0; })
+          .map(function (item) { return "<li>" + escapeHtml(item.trim()) + "</li>"; })
+          .join("");
+        if (!items) return "";
+        return (
+          '<div class="test-focus">' +
+            '<div class="test-focus-title">Sugestões do que testar:</div>' +
+            "<ul>" + items + "</ul>" +
+          "</div>"
+        );
+      }
+
+      /* Fluxo de botões dentro de cada card */
       function buildFlowHtml(app) {
         const isPaused = app.status === "pausado";
+        const isPublished = app.status === "publicado";
         const groupReady = hasUrl(app.groupUrl);
         const testerReady = hasUrl(app.testerUrl);
-        const unlocked = !isPaused && isGroupClicked(app.id);
+        const playReady = hasUrl(app.playStoreUrl);
+        const unlocked = !isPaused && !isPublished && isGroupClicked(app.id);
+
+        if (isPublished) {
+          const playBtnHtml = playReady
+            ? '<a class="btn-primary-action btn-play-published" href="' + escapeHtml(app.playStoreUrl.trim()) + '" target="_blank" rel="noopener noreferrer">' +
+                PLAY_ICON_SVG + " Baixar na Google Play ↗" +
+              "</a>"
+            : '<button type="button" class="btn-disabled-soft" data-modal-app="' + escapeHtml(app.name) + '" data-modal-kind="published">' +
+                "Link da Google Play em atualização" +
+              "</button>";
+
+          return (
+            '<div class="test-flow">' +
+              playBtnHtml +
+              '<p class="flow-hint">Lançamento oficial concluído! Não é mais necessário entrar no Google Group.</p>' +
+            "</div>"
+          );
+        }
 
         if (isPaused) {
           return (
@@ -2385,13 +2637,14 @@
                 '<span class="step-bar" aria-hidden="true"><span class="step-seg done"></span><span class="step-seg done"></span></span>' +
               "</div>" +
               testerBtnHtml +
+              '<div class="days-notice">' + CALENDAR_ICON_SVG + " Mantenha o app instalado por 14 dias para validar o teste</div>" +
               compactGroupBtnHtml +
-              '<p class="flow-hint">Se aparecer "app não disponível", reabra o Google Group acima e confirme sua entrada com o mesmo Gmail da Play Store.</p>' +
+              '<p class="flow-hint">Deu "app não disponível"? Confira no canto superior direito se o <strong>Gmail logado</strong> no grupo é o mesmo da Google Play Store.</p>' +
             "</div>"
           );
         }
 
-        /* ESTADO 1 (INICIAL): Apenas o botão principal do Google Group */
+        /* ESTADO 1 (INICIAL): Apenas o botão principal do Google Group + atalho discreto para quem já entrou */
         const groupBtnHtml = groupReady
           ? '<a class="btn-primary-action" href="' + escapeHtml(app.groupUrl.trim()) + '" target="_blank" rel="noopener noreferrer" data-group-click="' + escapeHtml(app.id) + '">' +
               GROUP_ICON_SVG + " Passo 1: Entrar no Google Group ↗" +
@@ -2400,6 +2653,10 @@
               GROUP_ICON_SVG + " Passo 1: Google Group (Em breve)" +
             "</button>";
 
+        const alreadyMemberHtml = groupReady
+          ? '<button type="button" class="btn-already-member" data-unlock-direct="' + escapeHtml(app.id) + '">Já faz parte do grupo? Liberar Passo 2</button>'
+          : "";
+
         return (
           '<div class="test-flow">' +
             '<div class="step-indicator">' +
@@ -2407,15 +2664,39 @@
               '<span class="step-bar" aria-hidden="true"><span class="step-seg active"></span><span class="step-seg"></span></span>' +
             "</div>" +
             groupBtnHtml +
-            '<p class="flow-hint">Clique para participar do grupo e <strong>volte para esta página</strong>: o botão do programa de testes aparecerá automaticamente aqui.</p>' +
+            '<p class="flow-hint">Clique para participar do grupo e <strong>volte para esta página</strong>: o botão do programa de testes aparecerá aqui.</p>' +
+            alreadyMemberHtml +
           "</div>"
+        );
+      }
+
+      function buildCardFooterHtml(app) {
+        const devBarHtml = isDevMode
+          ? '<div class="dev-card-bar">' +
+              '<button type="button" class="dev-btn" data-copy-invite="' + escapeHtml(app.id) + '">' + COPY_ICON_SVG + " Convite WhatsApp</button>" +
+              '<button type="button" class="dev-btn" data-copy-direct="' + escapeHtml(app.id) + '">' + SHARE_ICON_SVG + " Link ?app=" + escapeHtml(app.id) + "</button>" +
+            "</div>"
+          : "";
+
+        return (
+          '<div class="card-footer-actions">' +
+            '<a class="card-mini-action" href="' + escapeHtml(buildFeedbackMailto(app)) + '">' +
+              MAIL_ICON_SVG + " Feedback deste app" +
+            "</a>" +
+            '<button type="button" class="card-mini-action" data-share-app="' + escapeHtml(app.id) + '">' +
+              SHARE_ICON_SVG + " Compartilhar" +
+            "</button>" +
+          "</div>" +
+          devBarHtml
         );
       }
 
       /* Renderização completa dos cards e da barra lateral */
       function renderProjects() {
         const activeCount = projectsToDisplay.filter(function (p) { return p.status === "ativo"; }).length;
+        const publishedCount = projectsToDisplay.filter(function (p) { return p.status === "publicado"; }).length;
 
+        renderDevBanner();
         renderSidebarNav();
 
         if (projectsToDisplay.length === 0) {
@@ -2430,10 +2711,17 @@
         }
 
         if (projectsToDisplay.length === 1) {
-          appsCounter.textContent = activeCount === 1 ? "Projeto em destaque" : "Testes pausados";
+          const singleStatus = projectsToDisplay[0].status;
+          appsCounter.textContent =
+            singleStatus === "publicado"
+              ? "Disponível na Play Store"
+              : (singleStatus === "ativo" ? "Projeto em destaque" : "Testes pausados");
           appsGrid.className = "apps-grid single-focus";
         } else {
-          appsCounter.textContent = activeCount + (activeCount === 1 ? " teste aberto" : " testes abertos");
+          const parts = [];
+          if (activeCount > 0) parts.push(activeCount + (activeCount === 1 ? " teste aberto" : " testes abertos"));
+          if (publishedCount > 0) parts.push(publishedCount + (publishedCount === 1 ? " publicado" : " publicados"));
+          appsCounter.textContent = parts.length > 0 ? parts.join(" • ") : "Testes pausados";
           appsGrid.className = "apps-grid";
         }
 
@@ -2441,7 +2729,8 @@
 
         projectsToDisplay.forEach(function (app) {
           const isPaused = app.status === "pausado";
-          const unlocked = !isPaused && isGroupClicked(app.id);
+          const isPublished = app.status === "publicado";
+          const unlocked = !isPaused && !isPublished && isGroupClicked(app.id);
 
           const card = document.createElement("article");
           card.id = "card-" + app.id;
@@ -2450,7 +2739,9 @@
           card.style.setProperty("--app-accent", app.accent);
 
           let statusHtml = "";
-          if (isPaused) {
+          if (isPublished) {
+            statusHtml = '<span class="status-badge published"><span class="status-dot"></span>Publicado na Play Store</span>';
+          } else if (isPaused) {
             statusHtml = '<span class="status-badge paused"><span class="status-dot"></span>Testes pausados</span>';
           } else if (unlocked) {
             statusHtml = '<span class="status-badge step2"><span class="status-dot"></span>Passo 2 liberado</span>';
@@ -2473,7 +2764,9 @@
             "</div>" +
             '<p class="app-desc">' + escapeHtml(app.description) + "</p>" +
             '<div class="app-tags">' + tagsHtml + "</div>" +
-            buildFlowHtml(app);
+            buildTestFocusHtml(app) +
+            buildFlowHtml(app) +
+            buildCardFooterHtml(app);
 
           appsGrid.appendChild(card);
         });
@@ -2491,7 +2784,7 @@
         openSideMenuById("menu-suporte");
       });
 
-      /* Cliques globais: Passo 1 (Google Group), Modais e Atalhos para Menus Laterais */
+      /* Cliques globais: Passo 1, Atalho Passo 2, Compartilhar, Modo Dev, Modais e Menus */
       document.addEventListener("click", function (event) {
         const menuTrigger = event.target.closest("[data-open-menu]");
         if (menuTrigger) {
@@ -2513,6 +2806,46 @@
           return;
         }
 
+        const unlockDirectTrigger = event.target.closest("[data-unlock-direct]");
+        if (unlockDirectTrigger) {
+          const appId = unlockDirectTrigger.getAttribute("data-unlock-direct");
+          markGroupClicked(appId);
+          renderProjects();
+          showToast("Passo 2 liberado! Lembre-se de usar o mesmo Gmail da Play Store.");
+          return;
+        }
+
+        const shareTrigger = event.target.closest("[data-share-app]");
+        if (shareTrigger) {
+          const app = findProjectById(shareTrigger.getAttribute("data-share-app"));
+          if (app) shareApp(app);
+          return;
+        }
+
+        const copyInviteTrigger = event.target.closest("[data-copy-invite]");
+        if (copyInviteTrigger) {
+          const app = findProjectById(copyInviteTrigger.getAttribute("data-copy-invite"));
+          if (app) {
+            copyTextToClipboard(buildWhatsAppInvite(app), "Convite do " + app.name + " copiado para o WhatsApp!");
+          }
+          return;
+        }
+
+        const copyDirectTrigger = event.target.closest("[data-copy-direct]");
+        if (copyDirectTrigger) {
+          const app = findProjectById(copyDirectTrigger.getAttribute("data-copy-direct"));
+          if (app) {
+            copyTextToClipboard(getAppDirectUrl(app.id), "Link direto copiado: ?app=" + app.id);
+          }
+          return;
+        }
+
+        const copyAllInviteTrigger = event.target.closest("[data-copy-all-invite]");
+        if (copyAllInviteTrigger) {
+          copyTextToClipboard(buildAllAppsWhatsAppInvite(), "Convite geral copiado para o WhatsApp!");
+          return;
+        }
+
         const modalTrigger = event.target.closest("[data-modal-app]");
         if (modalTrigger) {
           openModal(
@@ -2522,7 +2855,7 @@
         }
       });
 
-      /* Re-sincroniza ao voltar para a aba no celular (respeitando o reset de 20 min) */
+      /* Re-sincroniza ao voltar para a aba no celular (respeitando o reset automático) */
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) {
           renderProjects();
@@ -2543,6 +2876,10 @@
           modalTitle.textContent = "Testes pausados";
           modalMessage.textContent =
             "O ciclo de testes do aplicativo " + appName + " está temporariamente pausado. Caso queira participar da próxima rodada, entre em contato pelo suporte.";
+        } else if (kind === "published") {
+          modalTitle.textContent = "Link da Google Play em atualização";
+          modalMessage.textContent =
+            "O endereço oficial do aplicativo " + appName + " na Google Play está sendo atualizado nesta página. Tente novamente em instantes!";
         } else if (kind === "group") {
           modalTitle.textContent = "Grupo em configuração";
           modalMessage.textContent =
@@ -2631,7 +2968,7 @@
       window.addEventListener("resize", updateScrollUI, { passive: true });
       updateScrollUI();
 
-      /* Copiar e-mail com toast */
+      /* Toast e cópia de e-mail */
       function showToast(text) {
         toast.textContent = text;
         toast.classList.add("show");
@@ -2642,15 +2979,7 @@
       }
 
       function copySupportEmail() {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(SUPPORT_EMAIL).then(function () {
-            showToast("E-mail copiado: " + SUPPORT_EMAIL);
-          }).catch(function () {
-            showToast("E-mail: " + SUPPORT_EMAIL);
-          });
-        } else {
-          showToast("E-mail: " + SUPPORT_EMAIL);
-        }
+        copyTextToClipboard(SUPPORT_EMAIL, "E-mail copiado: " + SUPPORT_EMAIL);
       }
 
       copyEmailTop.addEventListener("click", copySupportEmail);
