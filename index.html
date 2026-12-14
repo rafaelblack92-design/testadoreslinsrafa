@@ -231,13 +231,21 @@
       justify-content: center;
     }
 
+    .brand-logo-fallback svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     .brand-logo-sm.img-failed img,
-    .app-icon-wrap.img-failed img {
+    .app-icon-wrap.img-failed img,
+    .app-card-icon.img-failed img {
       display: none;
     }
 
     .brand-logo-sm.img-failed .brand-logo-fallback,
-    .app-icon-wrap.img-failed .brand-logo-fallback {
+    .app-icon-wrap.img-failed .brand-logo-fallback,
+    .app-card-icon.img-failed .brand-logo-fallback {
       display: flex;
     }
 
@@ -2097,7 +2105,9 @@
        MOTOR DA PÁGINA DE TESTES (NÃO PRECISA EDITAR ABAIXO)
        ========================================================================= */
     (function () {
-      const STORAGE_KEY_CLICKS = "linsrafa-tester-group-clicked-v1";
+      const STORAGE_KEY_CLICKS = "linsrafa-tester-group-clicked-v2";
+      const LEGACY_STORAGE_KEY_CLICKS = "linsrafa-tester-group-clicked-v1";
+      const CLICK_RESET_MS = 20 * 60 * 1000; // Reset automático após 20 minutos
       const SUPPORT_EMAIL = "suportelinsrafa@gmail.com";
 
       const root = document.documentElement;
@@ -2154,23 +2164,81 @@
           .replace(/'/g, "&#39;");
       }
 
-      /* Persistência local mínima do clique no Google Group */
+      /* Limpa a chave antiga salva permanentemente no localStorage */
+      try {
+        localStorage.removeItem(LEGACY_STORAGE_KEY_CLICKS);
+      } catch (e) {}
+
+      let memoryClicks = {};
+      let resetExpiryTimer = null;
+
+      function pruneExpiredClicks(rawMap) {
+        const now = Date.now();
+        const valid = {};
+        let changed = false;
+
+        if (!rawMap || typeof rawMap !== "object") {
+          return { valid: valid, changed: false };
+        }
+
+        Object.keys(rawMap).forEach(function (appId) {
+          const clickedAt = rawMap[appId];
+          if (typeof clickedAt === "number" && (now - clickedAt) < CLICK_RESET_MS) {
+            valid[appId] = clickedAt;
+          } else {
+            changed = true;
+          }
+        });
+
+        return { valid: valid, changed: changed };
+      }
+
+      /* Persistência apenas na sessão atual + reset automático após 20 minutos */
       function loadClickedGroups() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY_CLICKS);
+          const raw = sessionStorage.getItem(STORAGE_KEY_CLICKS);
           const parsed = raw ? JSON.parse(raw) : {};
-          return parsed && typeof parsed === "object" ? parsed : {};
+          const result = pruneExpiredClicks(parsed);
+
+          if (result.changed) {
+            if (Object.keys(result.valid).length > 0) {
+              sessionStorage.setItem(STORAGE_KEY_CLICKS, JSON.stringify(result.valid));
+            } else {
+              sessionStorage.removeItem(STORAGE_KEY_CLICKS);
+            }
+          }
+
+          memoryClicks = result.valid;
+          return result.valid;
         } catch (e) {
-          return {};
+          const fallback = pruneExpiredClicks(memoryClicks);
+          memoryClicks = fallback.valid;
+          return fallback.valid;
         }
+      }
+
+      function scheduleNextReset() {
+        clearTimeout(resetExpiryTimer);
+        const state = loadClickedGroups();
+        const timestamps = Object.keys(state).map(function (id) { return state[id]; });
+        if (timestamps.length === 0) return;
+
+        const oldest = Math.min.apply(null, timestamps);
+        const remainingMs = Math.max(1000, CLICK_RESET_MS - (Date.now() - oldest) + 250);
+        resetExpiryTimer = setTimeout(function () {
+          renderProjects();
+          scheduleNextReset();
+        }, remainingMs);
       }
 
       function markGroupClicked(appId) {
         const state = loadClickedGroups();
-        state[appId] = true;
+        state[appId] = Date.now();
+        memoryClicks = state;
         try {
-          localStorage.setItem(STORAGE_KEY_CLICKS, JSON.stringify(state));
+          sessionStorage.setItem(STORAGE_KEY_CLICKS, JSON.stringify(state));
         } catch (e) {}
+        scheduleNextReset();
       }
 
       function isGroupClicked(appId) {
@@ -2179,7 +2247,14 @@
 
       function renderAppIconHtml(app) {
         if (hasUrl(app.iconImg)) {
-          return '<img src="' + escapeHtml(app.iconImg.trim()) + '" alt="Ícone ' + escapeHtml(app.name) + '" />';
+          const fallback = app.iconSvg
+            ? '<span class="brand-logo-fallback" aria-hidden="true">' + app.iconSvg + "</span>"
+            : "";
+          return (
+            '<img src="' + escapeHtml(app.iconImg.trim()) + '" alt="Ícone ' + escapeHtml(app.name) +
+            '" loading="lazy" decoding="async" onerror="this.parentElement.classList.add(\'img-failed\')" />' +
+            fallback
+          );
         }
         return app.iconSvg || "";
       }
@@ -2447,11 +2522,17 @@
         }
       });
 
-      /* Re-sincroniza ao voltar para a aba no celular */
+      /* Re-sincroniza ao voltar para a aba no celular (respeitando o reset de 20 min) */
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) {
           renderProjects();
+          scheduleNextReset();
         }
+      });
+
+      window.addEventListener("pageshow", function () {
+        renderProjects();
+        scheduleNextReset();
       });
 
       /* Modal informativo */
@@ -2577,6 +2658,7 @@
 
       syncHeroForDisplay();
       renderProjects();
+      scheduleNextReset();
     })();
   </script>
 </body>
